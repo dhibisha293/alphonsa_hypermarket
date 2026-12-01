@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useOutletContext, Link } from 'react-router-dom';
-import { Package, Heart, MapPin, ArrowRight } from 'lucide-react';
+import { Package, Heart, ArrowRight } from 'lucide-react';
 import * as api from '../../../services/api';
 
 export default function AccountDashboard() {
-  const { currentUser, wishlist } = useOutletContext();
+  const { wishlist } = useOutletContext();
   const [recentOrders, setRecentOrders] = useState([]);
   const [stats, setStats] = useState({ totalOrders: 0, pendingOrders: 0 });
   const [loading, setLoading] = useState(true);
@@ -23,7 +23,7 @@ export default function AccountDashboard() {
           setRecentOrders(orders.slice(0, 3));
         }
       } catch (err) {
-        // Silent error
+        console.error('Failed to load recent orders:', err);
       } finally {
         setLoading(false);
       }

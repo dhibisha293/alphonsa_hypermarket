@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Star, Check, X, Trash2, Search, ChevronDown } from 'lucide-react';
+import { Star, Check, X, Trash2 } from 'lucide-react';
 import * as adminApi from '../../services/adminApi';
 import { toast, Toaster } from 'sonner';
 
@@ -18,22 +18,25 @@ export default function ReviewsManager() {
   const [statusFilter, setStatusFilter] = useState('');
   const [actionLoading, setActionLoading] = useState(null); // reviewId being acted on
 
-  const fetchReviews = async () => {
-    setLoading(true);
-    try {
-      const res = await adminApi.getAdminReviews(page, pageSize, statusFilter);
-      if (res.success) {
-        setReviews(res.data.items);
-        setTotal(res.data.total);
-      }
-    } catch (err) {
-      toast.error('Failed to load reviews');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => { fetchReviews(); }, [page, statusFilter]);
+  useEffect(() => {
+    let active = true;
+    Promise.resolve().then(() => { if (active) setLoading(true); });
+    adminApi.getAdminReviews(page, pageSize, statusFilter)
+      .then((res) => {
+        if (active && res.success) {
+          setReviews(res.data.items);
+          setTotal(res.data.total);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to load reviews:', err);
+        if (active) toast.error('Failed to load reviews');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, [page, pageSize, statusFilter]);
 
   const handleModerate = async (reviewId, newStatus) => {
     setActionLoading(reviewId);

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, User, Lock, Mail, Eye, EyeOff, ArrowRight, LogOut, LayoutDashboard } from 'lucide-react';
+import { X, User, Eye, EyeOff, ArrowRight, LogOut, LayoutDashboard } from 'lucide-react';
 import * as api from '../services/api';
 
 export default function AuthModal({ isOpen, onClose, onTriggerToast, onLoginSuccess, currentUser, onLogout }) {

@@ -42,37 +42,41 @@ const CheckoutPage = () => {
 
   const [orderPlacing, setOrderPlacing] = useState(false);
   const [error, setError] = useState('');
+  const [deliveryDates] = useState(() => {
+    const today = new Date();
+    const tomorrow = new Date(today.getTime() + 86400000);
+    return {
+      todayValue: today.toISOString().split('T')[0],
+      todayLabel: today.toLocaleDateString(),
+      tomorrowValue: tomorrow.toISOString().split('T')[0],
+      tomorrowLabel: tomorrow.toLocaleDateString(),
+    };
+  });
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    let active = true;
+    Promise.all([getCart(), getAddresses()])
+      .then(([cartRes, addressRes]) => {
+        if (!active) return;
+        if (!cartRes.data?.items?.length) {
+          navigate('/cart');
+          return;
+        }
+        setCart(cartRes.data);
+        setAddresses(addressRes.data || []);
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const [cartRes, addressRes] = await Promise.all([
-        getCart(),
-        getAddresses()
-      ]);
-      
-      if (!cartRes.data?.items?.length) {
-        navigate('/cart');
-        return;
-      }
-      
-      setCart(cartRes.data);
-      setAddresses(addressRes.data || []);
-      
-      const defaultAddr = addressRes.data?.find(a => a.is_default);
-      if (defaultAddr) setSelectedAddressId(defaultAddr.id);
-      else if (addressRes.data?.length > 0) setSelectedAddressId(addressRes.data[0].id);
-
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+        const defaultAddr = addressRes.data?.find(a => a.is_default);
+        if (defaultAddr) setSelectedAddressId(defaultAddr.id);
+        else if (addressRes.data?.length > 0) setSelectedAddressId(addressRes.data[0].id);
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, [navigate]);
 
   const handleApplyPromo = async () => {
     if (!promoCode) return;
@@ -241,8 +245,8 @@ const CheckoutPage = () => {
                   <label className="block text-sm font-medium text-gray-700 mb-1">Delivery Date</label>
                   <select value={deliveryDate} onChange={(e) => setDeliveryDate(e.target.value)} className="w-full p-3 border rounded-lg bg-gray-50">
                     <option value="">Any Date</option>
-                    <option value={new Date().toISOString().split('T')[0]}>Today ({new Date().toLocaleDateString()})</option>
-                    <option value={new Date(Date.now() + 86400000).toISOString().split('T')[0]}>Tomorrow ({new Date(Date.now() + 86400000).toLocaleDateString()})</option>
+                    <option value={deliveryDates.todayValue}>Today ({deliveryDates.todayLabel})</option>
+                    <option value={deliveryDates.tomorrowValue}>Tomorrow ({deliveryDates.tomorrowLabel})</option>
                   </select>
                 </div>
                 <div>

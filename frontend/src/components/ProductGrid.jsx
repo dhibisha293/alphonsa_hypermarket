@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ProductCard from './ProductCard';
-import { Sparkles, SlidersHorizontal, Loader2 } from 'lucide-react';
+import { SlidersHorizontal } from 'lucide-react';
 import * as api from '../services/api';
 
 export default function ProductGrid({
@@ -14,7 +14,6 @@ export default function ProductGrid({
 }) {
   const [products,  setProducts]  = useState([]);
   const [loading,   setLoading]   = useState(true);
-  const [total,     setTotal]     = useState(0);
 
   const filterTabs = [
     { id: 'all',       label: 'All Products' },
@@ -38,7 +37,8 @@ export default function ProductGrid({
           setProducts(res.data.products || []);
           setTotal(res.data.total || 0);
         }
-      } catch (_) {
+      } catch (err) {
+        console.error('Failed to load products:', err);
         if (!cancelled) setProducts([]);
       } finally {
         if (!cancelled) setLoading(false);

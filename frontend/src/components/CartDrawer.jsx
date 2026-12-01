@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, ShieldCheck, Tag, Sparkles, CheckCircle2, ShoppingCart } from 'lucide-react';
+import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, Sparkles, CheckCircle2, ShoppingCart } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as api from '../services/api';
 
@@ -39,7 +39,8 @@ export default function CartDrawer({
       } else {
         if (triggerToast) triggerToast('Invalid promo code. Try: SUPER30 or FRUIT20');
       }
-    } catch (_) {
+    } catch (err) {
+      console.error('Promo code validation failed:', err);
       if (triggerToast) triggerToast('Could not validate code. Try again.');
     }
   };

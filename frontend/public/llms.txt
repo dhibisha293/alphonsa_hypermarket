@@ -1,0 +1,8 @@
+# Alphonsa Hypermarket, Kattathurai
+
+> Everything You Need, All in One Place. Shop fresh groceries, bakery treats, customized gifts, fashion, beauty, and home essentials. Free delivery up to 3 KM.
+
+## Public Pages
+- [Home](https://alphonsahypermarket.com/)
+- [All Products](/products)
+- [Categories](/categories)

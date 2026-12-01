@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { Bell, Check, Circle, X } from "lucide-react";
+import { Bell, Check, Circle } from "lucide-react";
 import {
   getNotifications,
   getUnreadNotificationsCount,
@@ -15,7 +15,7 @@ const NotificationBell = ({ user }) => {
   const [loading, setLoading] = useState(false);
   const dropdownRef = useRef(null);
 
-  const fetchUnreadCount = async () => {
+  const fetchUnreadCount = useCallback(async () => {
     if (!user) return;
     try {
       const res = await getUnreadNotificationsCount();
@@ -25,35 +25,50 @@ const NotificationBell = ({ user }) => {
     } catch (err) {
       console.error("Failed to fetch unread count:", err);
     }
-  };
-
-  const fetchNotifications = async () => {
-    if (!user) return;
-    setLoading(true);
-    try {
-      const res = await getNotifications(1, 10);
-      if (res.success) {
-        setNotifications(res.data.items);
-      }
-    } catch (err) {
-      console.error("Failed to fetch notifications:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchUnreadCount();
-    // Poll every 30 seconds
-    const interval = setInterval(fetchUnreadCount, 30000);
-    return () => clearInterval(interval);
   }, [user]);
 
   useEffect(() => {
-    if (isOpen) {
-      fetchNotifications();
-    }
-  }, [isOpen]);
+    if (!user) return;
+    let active = true;
+    getUnreadNotificationsCount()
+      .then((res) => {
+        if (active && res.success) {
+          setUnreadCount(res.data.count);
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to fetch unread count:", err);
+      });
+    // Poll every 30 seconds
+    const interval = setInterval(fetchUnreadCount, 30000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [user, fetchUnreadCount]);
+
+  useEffect(() => {
+    if (!isOpen || !user) return;
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) setLoading(true);
+    });
+    getNotifications(1, 10)
+      .then((res) => {
+        if (active && res.success) {
+          setNotifications(res.data.items);
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to fetch notifications:", err);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isOpen, user]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {

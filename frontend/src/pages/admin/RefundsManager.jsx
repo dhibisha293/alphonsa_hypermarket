@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { getRefunds, processRefund } from '../../services/adminApi';
-import { Loader2, RefreshCcw, Search, PackageOpen, CheckCircle, XCircle } from 'lucide-react';
+import { Loader2, RefreshCcw, PackageOpen, CheckCircle, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function RefundsManager() {
@@ -12,10 +12,6 @@ export default function RefundsManager() {
   const [rejectReason, setRejectReason] = useState('');
   const [processing, setProcessing] = useState(false);
 
-  useEffect(() => {
-    fetchRefunds();
-  }, [filter]);
-
   const fetchRefunds = () => {
     setLoading(true);
     getRefunds(filter)
@@ -23,6 +19,16 @@ export default function RefundsManager() {
       .catch(err => toast.error(err.message || "Failed to load refunds"))
       .finally(() => setLoading(false));
   };
+
+  useEffect(() => {
+    let active = true;
+    Promise.resolve().then(() => { if (active) setLoading(true); });
+    getRefunds(filter)
+      .then(res => { if (active) setRefunds(res.data || []); })
+      .catch(err => { if (active) toast.error(err.message || "Failed to load refunds"); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [filter]);
 
   const handleProcessRefund = async (orderId, action) => {
     if (action === 'REJECT' && !rejectReason) {

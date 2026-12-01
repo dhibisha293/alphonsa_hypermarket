@@ -118,12 +118,14 @@ async def get_me(user=Depends(get_current_user)):
     # Fetch role and points from profiles table
     role = "customer"
     loyalty_points = 0
+    phone = ""
     try:
-        profile_res = supabase.table("profiles").select("role, loyalty_points").eq("id", user.id).single().execute()
+        profile_res = supabase.table("profiles").select("role, loyalty_points, phone").eq("id", user.id).single().execute()
         if profile_res.data:
             role = profile_res.data.get("role", "customer")
             loyalty_points = profile_res.data.get("loyalty_points", 0)
-    except Exception as e:
+            phone = profile_res.data.get("phone", "") or ""
+    except Exception:
         pass # fallback
         
     return ok(data={
@@ -132,7 +134,7 @@ async def get_me(user=Depends(get_current_user)):
         "full_name": full_name,
         "role": role,
         "loyalty_points": loyalty_points,
-        "phone": profile_res.data.get("phone", "") if profile_res.data else ""
+        "phone": phone
     })
 
 @router.put("/me", summary="Update current user profile")

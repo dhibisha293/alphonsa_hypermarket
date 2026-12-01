@@ -88,7 +88,7 @@ export default function ProductCard({
       {/* Details */}
       <div className="p-3.5 flex flex-col justify-between flex-grow">
         <div>
-          <div className="flex items-center justify-between text-[10px] font-semibold text-slate-400 mb-1">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500 mb-1">
             <span className="uppercase text-primary font-extrabold bg-light-green px-2 py-0.5 rounded">
               {product.categoryLabel}
             </span>
@@ -111,7 +111,7 @@ export default function ProductCard({
               ))}
             </div>
             <span className="text-[10px] font-bold text-slate-700 ml-1">{product.rating}</span>
-            <span className="text-[9px] text-slate-400">({product.reviews})</span>
+            <span className="text-[9px] text-slate-500">({product.reviews})</span>
           </div>
         </div>
 
@@ -123,7 +123,7 @@ export default function ProductCard({
                 ₹{product.price}
               </span>
               {product.originalPrice > product.price && (
-                <span className="text-[11px] text-slate-400 line-through">
+                <span className="text-[11px] text-slate-500 line-through">
                   ₹{product.originalPrice}
                 </span>
               )}

@@ -20,10 +20,6 @@ export default function SuppliersManager() {
   const [showPOModal, setShowPOModal] = useState(false);
   const [poForm, setPoForm] = useState({ supplier_id: '', expected_date: '', notes: '', items: [] });
 
-  useEffect(() => {
-    fetchData();
-  }, [activeTab]);
-
   const fetchData = async () => {
     setLoading(true);
     try {
@@ -46,6 +42,31 @@ export default function SuppliersManager() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    let active = true;
+    Promise.resolve().then(() => { if (active) setLoading(true); });
+    const load = activeTab === 'suppliers'
+      ? getSuppliers().then((res) => { if (active) setSuppliers(res.data || []); })
+      : Promise.all([
+          getPurchaseOrders(),
+          getSuppliers(),
+          getProducts(1, 1000)
+        ]).then(([poRes, supRes, prodRes]) => {
+          if (!active) return;
+          setPurchaseOrders(poRes.data || []);
+          setSuppliers(supRes.data || []);
+          setProducts(prodRes.data?.items || []);
+        });
+    load
+      .catch((err) => {
+        if (active) toast.error(err.message || "Failed to load data");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, [activeTab]);
 
   // Supplier handlers
   const openSupplierModal = (sup = null) => {
@@ -126,6 +147,7 @@ export default function SuppliersManager() {
       toast.success("Status updated");
       setPurchaseOrders(prev => prev.map(po => po.id === id ? { ...po, status } : po));
     } catch (err) {
+      console.error('Failed to update PO status:', err);
       toast.error("Failed to update status");
     }
   };

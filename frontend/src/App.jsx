@@ -2,14 +2,13 @@ import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import PageLoader from './components/PageLoader';
 
-// Layouts (Load these normally so the shell renders fast)
+// Layouts
 import CustomerLayout from './layouts/CustomerLayout';
-import AccountLayout from './pages/customer/account/AccountLayout';
-import AdminLayout from './pages/admin/AdminLayout';
+const AccountLayout = React.lazy(() => import('./pages/customer/account/AccountLayout'));
+const AdminLayout = React.lazy(() => import('./pages/admin/AdminLayout'));
 
 // Customer Pages (Lazy Load)
 const HomePage = React.lazy(() => import('./pages/customer/HomePage'));
-const PlaceholderPage = React.lazy(() => import('./pages/customer/PlaceholderPage'));
 const ProductDetailPage = React.lazy(() => import('./pages/customer/ProductDetailPage'));
 const ProductListPage = React.lazy(() => import('./pages/customer/ProductListPage'));
 const SearchPage = React.lazy(() => import('./pages/customer/SearchPage'));

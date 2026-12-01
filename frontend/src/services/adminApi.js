@@ -1,4 +1,4 @@
-import { getToken } from './api';
+import { getToken, invalidatePublicCache } from './api';
 
 const API_BASE = 'http://localhost:8080/api';
 
@@ -17,6 +17,9 @@ async function adminRequest(endpoint, options = {}) {
 
   const json = await res.json();
   if (!res.ok) throw new Error(json.detail || "Request failed");
+  if (options.method && options.method.toUpperCase() !== 'GET') {
+    invalidatePublicCache();
+  }
   return json;
 }
 
@@ -201,7 +204,7 @@ export const importPosCsv = async (formData) => {
   
   if (!res.ok) {
     let err = 'Upload failed';
-    try { const data = await res.json(); err = data.detail || err; } catch(e){}
+    try { const data = await res.json(); err = data.detail || err; } catch { /* ignore non-JSON error body */ }
     throw new Error(err);
   }
   return await res.json();

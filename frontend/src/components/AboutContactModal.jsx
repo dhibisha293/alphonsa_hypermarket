@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, MapPin, Phone, Mail, Clock, Store, ShieldCheck, Award } from 'lucide-react';
+import { X, MapPin, Phone, Mail, Store } from 'lucide-react';
 
 export default function AboutContactModal({ isOpen, onClose, mode = 'about' }) {
   if (!isOpen) return null;

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ProductCard from './ProductCard';
-import { Gift, Sparkles, Heart, ArrowRight } from 'lucide-react';
+import { Gift, ArrowRight } from 'lucide-react';
 import * as api from '../services/api';
 
 export default function CustomizedGiftsSection({ 

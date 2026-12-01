@@ -21,28 +21,29 @@ export default function ReportsManager() {
   });
 
   useEffect(() => {
-    fetchReports();
-  }, []);
-
-  const fetchReports = async () => {
-    setLoading(true);
-    try {
-      const [salesRes, invRes, topRes] = await Promise.all([
-        getSalesReport(30),
-        getInventoryReport(),
-        getTopProductsReport()
-      ]);
-      setSalesData(salesRes.data || []);
-      setTopProducts(topRes.data || []);
-      setInventoryData(invRes.data || {
-        total_value: 0, total_items: 0, low_stock_alerts: [], category_breakdown: []
+    let active = true;
+    Promise.resolve().then(() => { if (active) setLoading(true); });
+    Promise.all([
+      getSalesReport(30),
+      getInventoryReport(),
+      getTopProductsReport()
+    ])
+      .then(([salesRes, invRes, topRes]) => {
+        if (!active) return;
+        setSalesData(salesRes.data || []);
+        setTopProducts(topRes.data || []);
+        setInventoryData(invRes.data || {
+          total_value: 0, total_items: 0, low_stock_alerts: [], category_breakdown: []
+        });
+      })
+      .catch((err) => {
+        if (active) toast.error(err.message || 'Failed to fetch reports');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-    } catch (err) {
-      toast.error(err.message || 'Failed to fetch reports');
-    } finally {
-      setLoading(false);
-    }
-  };
+    return () => { active = false; };
+  }, []);
 
   if (loading) {
     return <div className="flex justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>;

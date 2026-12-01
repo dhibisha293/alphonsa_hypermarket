@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { getBrands, createBrand, updateBrand, deleteBrand } from '../../services/adminApi';
-import { Loader2, Search, Plus, Edit3, Trash2, Tag, X } from 'lucide-react';
+import { Loader2, Plus, Edit3, Trash2, Tag, X } from 'lucide-react';
 
 export default function BrandsManager() {
   const [brands, setBrands] = useState([]);
@@ -23,7 +23,12 @@ export default function BrandsManager() {
   };
 
   useEffect(() => {
-    fetchBrands();
+    let active = true;
+    getBrands()
+      .then((res) => { if (active && res.success) setBrands(res.data); })
+      .catch((e) => { console.error("Failed to fetch brands", e); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   const handleOpenModal = (brand = null) => {

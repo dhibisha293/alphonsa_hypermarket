@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Star, ThumbsUp, Edit2, Trash2, CheckCircle, Send, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Star, Edit2, Trash2, CheckCircle, Send, X } from 'lucide-react';
 import * as api from '../services/api';
 
 // ── Star rating input ──────────────────────────────────────────────────────────
@@ -141,30 +141,34 @@ export default function ProductReviews({ productId, productRating, productReview
 
   const isLoggedIn = !!localStorage.getItem('alphonsa_token');
 
-  const loadReviews = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await api.getProductReviews(productId, page, 10);
-      if (res.success) {
-        setReviews(res.data.items);
-        setTotal(res.data.total);
-      }
-    } catch (err) {
-      console.error('Failed to load reviews:', err);
-    } finally {
-      setLoading(false);
-    }
+  useEffect(() => {
+    let active = true;
+    Promise.resolve().then(() => { if (active) setLoading(true); });
+    api.getProductReviews(productId, page, 10)
+      .then((res) => {
+        if (active && res.success) {
+          setReviews(res.data.items);
+          setTotal(res.data.total);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to load reviews:', err);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
   }, [productId, page]);
-
-  useEffect(() => { loadReviews(); }, [loadReviews]);
 
   useEffect(() => {
     if (!isLoggedIn) return;
-    setEligibilityLoading(true);
+    let active = true;
+    Promise.resolve().then(() => { if (active) setEligibilityLoading(true); });
     api.checkReviewEligibility(productId)
-      .then(res => { if (res.success) setEligibility(res.data); })
-      .catch(() => {})
-      .finally(() => setEligibilityLoading(false));
+      .then(res => { if (active && res.success) setEligibility(res.data); })
+      .catch((err) => { console.error('Failed to check review eligibility:', err); })
+      .finally(() => { if (active) setEligibilityLoading(false); });
+    return () => { active = false; };
   }, [productId, isLoggedIn]);
 
   // Rating distribution

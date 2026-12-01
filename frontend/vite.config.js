@@ -17,7 +17,10 @@ export default defineConfig({
             if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
               return 'vendor-react';
             }
-            if (id.includes('lucide-react') || id.includes('recharts') || id.includes('sonner')) {
+            if (id.includes('recharts')) {
+              return 'vendor-charts';
+            }
+            if (id.includes('lucide-react') || id.includes('sonner')) {
               return 'vendor-ui';
             }
             if (id.includes('date-fns')) {

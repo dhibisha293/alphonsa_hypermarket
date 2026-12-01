@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Tag, Copy, Check, Sparkles, Clock, ArrowRight } from 'lucide-react';
+import { Tag, Copy, Check, Clock } from 'lucide-react';
 import * as api from '../services/api';
 
-export default function SpecialOffers({ onSelectCategory, onTriggerToast }) {
+export default function SpecialOffers({ onTriggerToast }) {
   const [copiedCode, setCopiedCode] = useState(null);
   const [offers, setOffers] = useState([]);
 

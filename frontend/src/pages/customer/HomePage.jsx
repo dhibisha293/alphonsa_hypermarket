@@ -1,5 +1,5 @@
 import React from 'react';
-import { useOutletContext } from 'react-router-dom';
+import { useNavigate, useOutletContext } from 'react-router-dom';
 import Hero from '../../components/Hero';
 import CategorySection from '../../components/CategorySection';
 import PromoBanner from '../../components/PromoBanner';
@@ -15,6 +15,7 @@ import StoreExperience from '../../components/StoreExperience';
 import TestimonialSection from '../../components/TestimonialSection';
 
 export default function HomePage() {
+  const navigate = useNavigate();
   const {
     handleAddToCart,
     handleToggleWishlist,
@@ -26,8 +27,8 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        onShopNow={() => { const el = document.getElementById('popular-products'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }}
-        onExploreCategories={() => { const el = document.getElementById('popular-products'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }}
+        onShopNow={() => navigate('/products')}
+        onExploreCategories={() => { const el = document.getElementById('categories'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }}
       />
 
       <section className="market-ribbon" aria-label="Alphonsa store highlights">

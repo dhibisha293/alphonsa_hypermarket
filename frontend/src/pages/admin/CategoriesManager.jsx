@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { getAdminCategories, createCategory, updateCategory, deleteCategory, getSubcategories, createSubcategory, updateSubcategory, deleteSubcategory } from '../../services/adminApi';
-import { Loader2, Plus, Edit3, Trash2, FolderTree, X } from 'lucide-react';
+import { Loader2, Plus, Edit3, Trash2, X } from 'lucide-react';
 
 export default function CategoriesManager() {
   const [activeTab, setActiveTab] = useState('categories'); // 'categories' or 'subcategories'
@@ -28,7 +28,9 @@ export default function CategoriesManager() {
   };
 
   useEffect(() => {
-    fetchData();
+    let active = true;
+    Promise.resolve().then(() => { if (active) fetchData(); });
+    return () => { active = false; };
   }, []);
 
   const handleOpenModal = (item = null) => {

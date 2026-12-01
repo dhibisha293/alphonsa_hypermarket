@@ -4,7 +4,7 @@ import {
   getOffers, createOffer, updateOffer, deleteOffer
 } from '../../services/adminApi';
 import { Tag, Image, Plus, Trash2, Edit2, X, ToggleLeft, ToggleRight,
-  BarChart2, CalendarClock, Users, TrendingUp, AlertTriangle, Copy } from 'lucide-react';
+  CalendarClock, Users, TrendingUp, AlertTriangle, Copy } from 'lucide-react';
 import { toast, Toaster } from 'sonner';
 
 // ── Status badge ─────────────────────────────────────────────────────────────
@@ -278,13 +278,29 @@ export default function PromotionsManager() {
         setOffers(res.data || []);
       }
     } catch (err) {
+      console.error('Failed to load promotions:', err);
       toast.error('Failed to load data');
     } finally {
       setLoading(false);
     }
   }, [tab]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    let active = true;
+    Promise.resolve().then(() => { if (active) setLoading(true); });
+    const req = tab === 'coupons'
+      ? getCoupons().then((res) => { if (active) setCoupons(res.data || []); })
+      : getOffers().then((res) => { if (active) setOffers(res.data || []); });
+    req
+      .catch((err) => {
+        console.error('Failed to load promotions:', err);
+        if (active) toast.error('Failed to load data');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, [tab]);
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this item? This cannot be undone.')) return;
@@ -304,6 +320,7 @@ export default function PromotionsManager() {
       toast.success(`${item.is_active ? 'Deactivated' : 'Activated'} successfully`);
       load();
     } catch (err) {
+      console.error('Failed to toggle promotion status:', err);
       toast.error('Failed to toggle status');
     }
   };

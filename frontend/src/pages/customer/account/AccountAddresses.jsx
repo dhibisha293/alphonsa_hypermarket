@@ -17,10 +17,6 @@ export default function AccountAddresses() {
   });
   const [formLoading, setFormLoading] = useState(false);
 
-  useEffect(() => {
-    fetchAddresses();
-  }, []);
-
   const fetchAddresses = async () => {
     setLoading(true);
     try {
@@ -29,11 +25,30 @@ export default function AccountAddresses() {
         setAddresses(res.data);
       }
     } catch (err) {
+      console.error('Failed to fetch addresses:', err);
       triggerToast("Failed to fetch addresses");
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    let active = true;
+    api.getAddresses()
+      .then((res) => {
+        if (active && res.success) {
+          setAddresses(res.data);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to fetch addresses:', err);
+        if (active) triggerToast("Failed to fetch addresses");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, [triggerToast]);
 
   const handleOpenForm = (address = null) => {
     if (address) {
@@ -85,6 +100,7 @@ export default function AccountAddresses() {
       triggerToast("Address deleted");
       fetchAddresses();
     } catch (err) {
+      console.error('Failed to delete address:', err);
       triggerToast("Failed to delete address");
     }
   };

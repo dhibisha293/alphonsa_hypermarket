@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Save, User } from 'lucide-react';
 import * as api from '../../../services/api';
@@ -6,20 +6,11 @@ import * as api from '../../../services/api';
 export default function AccountProfile() {
   const { currentUser, triggerToast } = useOutletContext();
   
-  const [formData, setFormData] = useState({
-    full_name: '',
-    phone: '',
-  });
+  const [formData, setFormData] = useState(() => ({
+    full_name: currentUser?.full_name || '',
+    phone: currentUser?.phone || '',
+  }));
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (currentUser) {
-      setFormData({
-        full_name: currentUser.full_name || '',
-        phone: currentUser.phone || '', // Needs to be fetched if not returned in `getMe` initially. Wait, getMe was updated to return phone!
-      });
-    }
-  }, [currentUser]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

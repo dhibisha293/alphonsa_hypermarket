@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, MapPin, Check, Search, Building2 } from 'lucide-react';
+import { X, MapPin, Check, Building2 } from 'lucide-react';
 import { LOCATIONS } from '../data/mockData';
 
 export default function LocationModal({ isOpen, onClose, onSelectLocation, selectedLocation }) {

@@ -3,7 +3,7 @@ import { useOutletContext, Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Trash2, ArrowRight } from 'lucide-react';
 
 export default function AccountWishlist() {
-  const { wishlist, handleToggleWishlist, handleAddToCart, triggerToast } = useOutletContext();
+  const { wishlist, handleToggleWishlist, handleAddToCart } = useOutletContext();
 
   return (
     <div>

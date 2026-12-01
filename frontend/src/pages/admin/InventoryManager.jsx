@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Package, AlertTriangle, XCircle, Search, Filter, Plus, Minus, History, Check } from 'lucide-react';
+import { Package, AlertTriangle, XCircle, Search, Plus, Minus, History, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import * as adminApi from '../../services/adminApi';
 
@@ -60,7 +60,9 @@ export default function InventoryManager() {
   }, [page, pageSize, debouncedSearch, statusFilter, categoryFilter]);
 
   useEffect(() => {
-    loadData();
+    let active = true;
+    Promise.resolve().then(() => { if (active) loadData(); });
+    return () => { active = false; };
   }, [loadData]);
 
   const handleAdjustSubmit = async (e) => {

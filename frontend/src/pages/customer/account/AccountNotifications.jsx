@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getNotifications, markNotificationAsRead, markAllNotificationsAsRead } from '../../../services/api';
-import { Bell, Check, Circle, Trash2, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Bell, Check, Circle, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function AccountNotifications() {
   const [notifications, setNotifications] = useState([]);
@@ -10,23 +10,27 @@ export default function AccountNotifications() {
   const pageSize = 20;
 
   useEffect(() => {
-    fetchNotifications(page);
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) setLoading(true);
+    });
+    getNotifications(page, pageSize)
+      .then((res) => {
+        if (active && res.success) {
+          setNotifications(res.data.items);
+          setTotal(res.data.total);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [page]);
-
-  const fetchNotifications = async (p) => {
-    setLoading(true);
-    try {
-      const res = await getNotifications(p, pageSize);
-      if (res.success) {
-        setNotifications(res.data.items);
-        setTotal(res.data.total);
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleMarkAsRead = async (id) => {
     try {

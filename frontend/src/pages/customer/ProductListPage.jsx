@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useSearchParams, useNavigate, Link } from 'react-router-dom';
-import { Search, SlidersHorizontal, X, ChevronDown, Package, Star, ShoppingCart } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Search, SlidersHorizontal, X, Package, Star, ShoppingCart } from 'lucide-react';
 import { useOutletContext } from 'react-router-dom';
 import * as api from '../../services/api';
 
@@ -17,7 +17,7 @@ function createSlug(name) {
 }
 
 // ── Mini ProductCard ──────────────────────────────────────────────────────────
-function GridCard({ product, onAddToCart, onToggleWishlist, isWishlisted }) {
+function GridCard({ product, onAddToCart }) {
   const navigate = useNavigate();
   const inStock = product.stock_qty > 0;
 
@@ -275,36 +275,37 @@ export default function ProductListPage({ initialCategory = '', initialQuery = '
     if (sort !== 'newest')  params.sort = sort;
     if (page > 1)           params.page = page;
     setSearchParams(params, { replace: true });
-  }, [filters, sort, query, page]);
+  }, [filters, sort, query, page, setSearchParams]);
 
-  // Fetch products
-  const fetchProducts = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await api.getProducts({
-        q: query || undefined,
-        category: filters.category || undefined,
-        brand_id: filters.brand_id || undefined,
-        min_price: filters.min_price ? Number(filters.min_price) : undefined,
-        max_price: filters.max_price ? Number(filters.max_price) : undefined,
-        min_discount: filters.min_discount && Number(filters.min_discount) > 0 ? Number(filters.min_discount) : undefined,
-        in_stock: filters.in_stock || undefined,
-        sort,
-        page,
-        limit: LIMIT,
+  useEffect(() => {
+    let active = true;
+    Promise.resolve().then(() => { if (active) setLoading(true); });
+    api.getProducts({
+      q: query || undefined,
+      category: filters.category || undefined,
+      brand_id: filters.brand_id || undefined,
+      min_price: filters.min_price ? Number(filters.min_price) : undefined,
+      max_price: filters.max_price ? Number(filters.max_price) : undefined,
+      min_discount: filters.min_discount && Number(filters.min_discount) > 0 ? Number(filters.min_discount) : undefined,
+      in_stock: filters.in_stock || undefined,
+      sort,
+      page,
+      limit: LIMIT,
+    })
+      .then((res) => {
+        if (active && res.success) {
+          setProducts(res.data.products);
+          setTotal(res.data.total);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to fetch products:', err);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-      if (res.success) {
-        setProducts(res.data.products);
-        setTotal(res.data.total);
-      }
-    } catch (err) {
-      console.error('Failed to fetch products:', err);
-    } finally {
-      setLoading(false);
-    }
+    return () => { active = false; };
   }, [query, filters, sort, page]);
-
-  useEffect(() => { fetchProducts(); }, [fetchProducts]);
 
   // Debounced search input
   const handleSearchChange = (val) => {

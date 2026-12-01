@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useOutletContext, Link } from 'react-router-dom';
-import { Package, Search, ChevronRight } from 'lucide-react';
+import { Package, ChevronRight } from 'lucide-react';
 import * as api from '../../../services/api';
 
 export default function AccountOrders() {
@@ -10,22 +10,22 @@ export default function AccountOrders() {
   const [filter, setFilter] = useState('all');
 
   useEffect(() => {
-    fetchOrders();
-  }, []);
-
-  const fetchOrders = async () => {
-    setLoading(true);
-    try {
-      const res = await api.getOrders();
-      if (res.success) {
-        setOrders(res.data);
-      }
-    } catch (err) {
-      triggerToast("Failed to fetch orders");
-    } finally {
-      setLoading(false);
-    }
-  };
+    let active = true;
+    api.getOrders()
+      .then((res) => {
+        if (active && res.success) {
+          setOrders(res.data);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to fetch orders:', err);
+        if (active) triggerToast("Failed to fetch orders");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, [triggerToast]);
 
   const filteredOrders = orders.filter(order => {
     if (filter === 'all') return true;

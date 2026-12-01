@@ -18,6 +18,7 @@ export default function AccountOrderDetail() {
           setData(res.data);
         }
       } catch (err) {
+        console.error('Failed to fetch order details:', err);
         triggerToast("Failed to fetch order details");
       } finally {
         setLoading(false);

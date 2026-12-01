@@ -18,6 +18,7 @@ from app.routers import (
     admin,
     admin_catalog,
     admin_inventory,
+    notifications,
     reviews,
     admin_reviews,
 )
@@ -69,3 +70,4 @@ app.include_router(admin_catalog.router,  prefix="/api")
 app.include_router(admin_inventory.router, prefix="/api")
 app.include_router(reviews.router,         prefix="/api")
 app.include_router(admin_reviews.router,   prefix="/api")
+app.include_router(notifications.router,   prefix="/api")

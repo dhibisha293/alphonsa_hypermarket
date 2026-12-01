@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Heart, Search, MapPin, User, Menu, X, ChevronDown, Sparkles, Gift } from 'lucide-react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import logo from '../assets/logo.png';
+import { ShoppingCart, Heart, Search, MapPin, User, Menu, X, ChevronDown, Gift } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import logo from '../assets/logo.webp';
 import NotificationBell from './NotificationBell';
 
 export default function Navbar({ 
@@ -17,14 +17,13 @@ export default function Navbar({
   onOpenAbout,
   onOpenContact,
   currentUser,
-  onLogout,
+  onLogout: _onLogout,
   categories = [],
 }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const navigate = useNavigate();
-  const location = useLocation();
 
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 

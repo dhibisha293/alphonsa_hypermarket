@@ -13,7 +13,7 @@ export default function CategorySection() {
   }, []);
   
   return (
-    <section className="py-12 bg-white border-b border-slate-200">
+    <section id="categories" className="py-12 bg-white border-b border-slate-200">
       <div className="container-custom">
         
         {/* Heading */}
@@ -44,7 +44,7 @@ export default function CategorySection() {
               🏬
             </div>
             <span className="text-xs font-bold text-slate-900 group-hover:text-primary-dark">All Categories</span>
-            <span className="text-[10px] text-slate-400">View All</span>
+            <span className="text-[10px] text-slate-500">View All</span>
           </button>
 
           {/* 18 Categories */}
@@ -68,7 +68,7 @@ export default function CategorySection() {
                 <span className="text-xs font-bold text-slate-900 group-hover:text-primary-dark truncate max-w-full">
                   {cat.name}
                 </span>
-                <span className="text-[10px] text-slate-400 truncate max-w-full">
+                <span className="text-[10px] text-slate-500 truncate max-w-full">
                   {cat.count}
                 </span>
               </button>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Star, ShoppingCart, Heart, Plus, Minus, Check, ShieldCheck, Truck, RotateCcw } from 'lucide-react';
+import { X, Star, ShoppingCart, Heart, Check, ShieldCheck, Truck } from 'lucide-react';
 
 export default function ProductQuickView({ 
   product, 

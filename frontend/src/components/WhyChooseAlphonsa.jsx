@@ -4,11 +4,11 @@ import { CheckCircle2, Sparkles, Tag, Layers, Truck, Gift } from 'lucide-react';
 
 export default function WhyChooseAlphonsa() {
   const iconList = [
-    <Sparkles className="w-6 h-6 text-primary-dark" />,
-    <Tag className="w-6 h-6 text-primary-dark" />,
-    <Layers className="w-6 h-6 text-primary-dark" />,
-    <Truck className="w-6 h-6 text-primary-dark" />,
-    <Gift className="w-6 h-6 text-primary-dark" />
+    <Sparkles key="sparkles" className="w-6 h-6 text-primary-dark" />,
+    <Tag key="tag" className="w-6 h-6 text-primary-dark" />,
+    <Layers key="layers" className="w-6 h-6 text-primary-dark" />,
+    <Truck key="truck" className="w-6 h-6 text-primary-dark" />,
+    <Gift key="gift" className="w-6 h-6 text-primary-dark" />
   ];
 
   return (

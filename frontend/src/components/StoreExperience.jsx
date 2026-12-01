@@ -1,5 +1,5 @@
 import React from 'react';
-import { Store, MapPin, Truck, Gift, ArrowRight, Clock } from 'lucide-react';
+import { Store, MapPin, Truck, Gift, ArrowRight } from 'lucide-react';
 
 export default function StoreExperience({ onOpenLocation }) {
   return (

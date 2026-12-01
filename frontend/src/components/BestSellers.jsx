@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ProductCard from './ProductCard';
-import { Award, Flame } from 'lucide-react';
+import { Flame } from 'lucide-react';
 import * as api from '../services/api';
 
 export default function BestSellers({ onAddToCart, onToggleWishlist, wishlist, onQuickView }) {

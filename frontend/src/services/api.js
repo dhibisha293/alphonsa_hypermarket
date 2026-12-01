@@ -15,7 +15,33 @@ const TOKEN_KEY = "alphonsa_token";
 
 export const saveToken = (token) => localStorage.setItem(TOKEN_KEY, token);
 export const getToken  = ()      => localStorage.getItem(TOKEN_KEY);
-export const clearToken = ()     => localStorage.removeItem(TOKEN_KEY);
+export const invalidatePublicCache = () => publicCache.clear();
+export const clearToken = ()     => { localStorage.removeItem(TOKEN_KEY); publicCache.clear(); };
+
+// ─── Public GET deduplication & short-TTL cache ──────────────────────────────
+const publicCache = new Map(); // path -> { expiresAt, data }
+const inFlightGets = new Map(); // path -> Promise
+
+function cachedPublicGet(path, ttlMs = 60_000) {
+  const now = Date.now();
+  const cached = publicCache.get(path);
+  if (cached && cached.expiresAt > now) {
+    return Promise.resolve(cached.data);
+  }
+  if (inFlightGets.has(path)) {
+    return inFlightGets.get(path);
+  }
+  const promise = request(path)
+    .then((data) => {
+      publicCache.set(path, { expiresAt: Date.now() + ttlMs, data });
+      return data;
+    })
+    .finally(() => {
+      inFlightGets.delete(path);
+    });
+  inFlightGets.set(path, promise);
+  return promise;
+}
 
 // ─── Core fetch wrapper ──────────────────────────────────────────────────────
 async function request(path, options = {}) {
@@ -26,21 +52,31 @@ async function request(path, options = {}) {
     ...(options.headers || {}),
   };
 
-  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
-  const json = await res.json();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), options.timeoutMs || 12_000);
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers,
+      signal: options.signal || controller.signal,
+    });
+    const json = await res.json();
 
-  if (!res.ok) {
-    let message = "Something went wrong";
-    if (Array.isArray(json?.detail)) {
-      message = json.detail[0]?.msg || message;
-    } else if (json?.detail) {
-      message = typeof json.detail === 'string' ? json.detail : JSON.stringify(json.detail);
-    } else if (json?.message) {
-      message = json.message;
+    if (!res.ok) {
+      let message = "Something went wrong";
+      if (Array.isArray(json?.detail)) {
+        message = json.detail[0]?.msg || message;
+      } else if (json?.detail) {
+        message = typeof json.detail === 'string' ? json.detail : JSON.stringify(json.detail);
+      } else if (json?.message) {
+        message = json.message;
+      }
+      throw new Error(message);
     }
-    throw new Error(message);
+    return json; // { success, data, message }
+  } finally {
+    clearTimeout(timeoutId);
   }
-  return json; // { success, data, message }
 }
 
 // ─── Health ──────────────────────────────────────────────────────────────────
@@ -67,17 +103,17 @@ export const getProducts = ({
   params.set('sort', sort);
   params.set('page', page);
   params.set('limit', limit);
-  return request(`/api/products?${params}`);
+  return cachedPublicGet(`/api/products?${params}`);
 };
 
-export const getProduct = (id) => request(`/api/products/${id}`);
+export const getProduct = (id) => cachedPublicGet(`/api/products/${id}`);
 
 // ─── Categories / Brands / Subcategories ─────────────────────────────────────
-export const getCategories = () => request("/api/categories");
-export const getBrands = () => request("/api/categories/brands");
+export const getCategories = () => cachedPublicGet("/api/categories");
+export const getBrands = () => cachedPublicGet("/api/categories/brands");
 export const getSubcategories = (categoryId) => {
   const params = categoryId ? `?category_id=${categoryId}` : '';
-  return request(`/api/categories/subcategories${params}`);
+  return cachedPublicGet(`/api/categories/subcategories${params}`);
 };
 
 // ─── Special Offers ──────────────────────────────────────────────────────────

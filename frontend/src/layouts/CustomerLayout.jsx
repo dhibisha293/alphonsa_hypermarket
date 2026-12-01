@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import CartDrawer from '../components/CartDrawer';
-import WishlistDrawer from '../components/WishlistDrawer';
-import ProductQuickView from '../components/ProductQuickView';
-import LocationModal from '../components/LocationModal';
 import MobileNavigation from '../components/MobileNavigation';
-import AboutContactModal from '../components/AboutContactModal';
-import AuthModal from '../components/AuthModal';
+const CartDrawer = React.lazy(() => import('../components/CartDrawer'));
+const WishlistDrawer = React.lazy(() => import('../components/WishlistDrawer'));
+const ProductQuickView = React.lazy(() => import('../components/ProductQuickView'));
+const LocationModal = React.lazy(() => import('../components/LocationModal'));
+const AboutContactModal = React.lazy(() => import('../components/AboutContactModal'));
+const AuthModal = React.lazy(() => import('../components/AuthModal'));
 import { Toaster, toast } from 'sonner';
 import { LOCATIONS } from '../data/mockData';
 import * as api from '../services/api';
@@ -17,7 +17,14 @@ export default function CustomerLayout() {
   const navigate = useNavigate();
 
   // ─── Auth state ────────────────────────────────────────────────────────────
-  const [currentUser, setCurrentUser] = useState(null); // { user_id, email, full_name }
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      const stored = localStorage.getItem('alphonsa_user');
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      return null;
+    }
+  }); // { user_id, email, full_name }
 
   // ─── Categories (for Navbar dropdown) ───────────────────────────────────
   const [navCategories, setNavCategories] = useState([]);
@@ -39,31 +46,6 @@ export default function CustomerLayout() {
 
   const triggerToast = (msg) => toast.success(msg);
 
-  // ─── Load persisted auth + cart/wishlist on mount ─────────────────────────
-  useEffect(() => {
-    const stored = localStorage.getItem('alphonsa_user');
-    if (stored) {
-      try {
-        const user = JSON.parse(stored);
-        setCurrentUser(user);
-      } catch (_) {}
-    }
-    // Load categories for Navbar
-    api.getCategories().then(res => { if (res.success) setNavCategories(res.data || []); }).catch(() => {});
-  }, []);
-
-  // When user logs in/out, refresh cart and wishlist from backend
-  useEffect(() => {
-    if (currentUser) {
-      loadCartFromBackend();
-      loadWishlistFromBackend();
-    } else {
-      // Clear cart/wishlist for guests
-      setCartItems([]);
-      setWishlist([]);
-    }
-  }, [currentUser]);
-
   const loadCartFromBackend = async () => {
     try {
       const res = await api.getCart();
@@ -74,7 +56,9 @@ export default function CustomerLayout() {
         }));
         setCartItems(items);
       }
-    } catch (_) {}
+    } catch (err) {
+      console.error('Failed to load cart:', err);
+    }
   };
 
   const loadWishlistFromBackend = async () => {
@@ -87,8 +71,36 @@ export default function CustomerLayout() {
         }));
         setWishlist(items);
       }
-    } catch (_) {}
+    } catch (err) {
+      console.error('Failed to load wishlist:', err);
+    }
   };
+
+  // ─── Load categories on mount ─────────────────────────────────────────────
+  useEffect(() => {
+    api.getCategories().then(res => { if (res.success) setNavCategories(res.data || []); }).catch((err) => { console.error('Failed to load categories:', err); });
+  }, []);
+
+  // When user logs in/out, refresh cart and wishlist from backend
+  useEffect(() => {
+    let active = true;
+    if (currentUser) {
+      Promise.all([api.getCart(), api.getWishlist()])
+        .then(([cartRes, wishRes]) => {
+          if (!active) return;
+          if (cartRes.success) {
+            setCartItems((cartRes.data || []).map(item => ({ ...item, id: item.product_id })));
+          }
+          if (wishRes.success) {
+            setWishlist((wishRes.data || []).map(item => ({ ...item, id: item.product_id })));
+          }
+        })
+        .catch((err) => {
+          console.error('Failed to sync cart/wishlist:', err);
+        });
+    }
+    return () => { active = false; };
+  }, [currentUser]);
 
   // ─── Auth handlers ────────────────────────────────────────────────────────
   const handleLoginSuccess = (user) => {
@@ -106,13 +118,17 @@ export default function CustomerLayout() {
           setCurrentUser(res.data);
           localStorage.setItem('alphonsa_user', JSON.stringify(res.data));
         }
-      } catch (_) {}
+      } catch (err) {
+        console.error('Failed to refresh user profile:', err);
+      }
     }
   };
 
   const handleLogout = async () => {
     await api.logout();
     setCurrentUser(null);
+    setCartItems([]);
+    setWishlist([]);
     localStorage.removeItem('alphonsa_user');
     triggerToast('Logged out successfully');
   };
@@ -126,6 +142,7 @@ export default function CustomerLayout() {
         await api.addToCart(product.id, qtyToAdd);
         await loadCartFromBackend();
       } catch (err) {
+        console.error('Failed to add to cart:', err);
         triggerToast('Failed to add to cart');
         return;
       }
@@ -152,7 +169,9 @@ export default function CustomerLayout() {
         try {
           await api.updateCartItem(item.id, newQty);
           await loadCartFromBackend();
-        } catch (_) {}
+        } catch (err) {
+        console.error('Failed to refresh user profile:', err);
+      }
       }
     } else {
       setCartItems(prev =>
@@ -168,7 +187,9 @@ export default function CustomerLayout() {
         try {
           await api.removeCartItem(item.id);
           await loadCartFromBackend();
-        } catch (_) {}
+        } catch (err) {
+        console.error('Failed to refresh user profile:', err);
+      }
       }
     } else {
       setCartItems(prev => prev.filter(item => item.id !== productId));
@@ -177,7 +198,7 @@ export default function CustomerLayout() {
 
   const handleClearCart = async () => {
     if (currentUser) {
-      try { await api.clearCart(); } catch (_) {}
+      try { await api.clearCart(); } catch (err) { console.error('Failed to clear cart:', err); }
     }
     setCartItems([]);
   };
@@ -196,7 +217,8 @@ export default function CustomerLayout() {
           triggerToast(`Saved '${product.name}' to Wishlist!`);
         }
         await loadWishlistFromBackend();
-      } catch (_) {
+      } catch (err) {
+        console.error('Failed to update wishlist:', err);
         triggerToast('Failed to update wishlist');
       }
     } else {
@@ -275,55 +297,69 @@ export default function CustomerLayout() {
       />
 
       {/* Drawers & Modals */}
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cartItems={cartItems}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveFromCart}
-        onClearCart={handleClearCart}
-        currentUser={currentUser}
-        onOrderPlaced={handleOrderPlaced}
-        triggerToast={triggerToast}
-      />
+      <Suspense fallback={null}>
+        {isCartOpen && (
+          <CartDrawer
+            isOpen={isCartOpen}
+            onClose={() => setIsCartOpen(false)}
+            cartItems={cartItems}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveFromCart}
+            onClearCart={handleClearCart}
+            currentUser={currentUser}
+            onOrderPlaced={handleOrderPlaced}
+            triggerToast={triggerToast}
+          />
+        )}
 
-      <WishlistDrawer
-        isOpen={isWishlistOpen}
-        onClose={() => setIsWishlistOpen(false)}
-        wishlist={wishlist}
-        onRemoveWishlist={(id) => handleToggleWishlist({ id, name: '' })}
-        onAddToCart={handleAddToCart}
-      />
+        {isWishlistOpen && (
+          <WishlistDrawer
+            isOpen={isWishlistOpen}
+            onClose={() => setIsWishlistOpen(false)}
+            wishlist={wishlist}
+            onRemoveWishlist={(id) => handleToggleWishlist({ id, name: '' })}
+            onAddToCart={handleAddToCart}
+          />
+        )}
 
-      <ProductQuickView
-        product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-        onAddToCart={handleAddToCart}
-        onToggleWishlist={handleToggleWishlist}
-        isWishlisted={quickViewProduct ? wishlist.some(item => item.id === quickViewProduct.id) : false}
-      />
+        {quickViewProduct && (
+          <ProductQuickView
+            product={quickViewProduct}
+            onClose={() => setQuickViewProduct(null)}
+            onAddToCart={handleAddToCart}
+            onToggleWishlist={handleToggleWishlist}
+            isWishlisted={wishlist.some(item => item.id === quickViewProduct.id)}
+          />
+        )}
 
-      <LocationModal
-        isOpen={isLocationOpen}
-        onClose={() => setIsLocationOpen(false)}
-        selectedLocation={selectedLocation}
-        onSelectLocation={(loc) => { setSelectedLocation(loc); triggerToast(`Selected ${loc.name}`); }}
-      />
+        {isLocationOpen && (
+          <LocationModal
+            isOpen={isLocationOpen}
+            onClose={() => setIsLocationOpen(false)}
+            selectedLocation={selectedLocation}
+            onSelectLocation={(loc) => { setSelectedLocation(loc); triggerToast(`Selected ${loc.name}`); }}
+          />
+        )}
 
-      <AboutContactModal
-        isOpen={isAboutContactOpen}
-        onClose={() => setIsAboutContactOpen(false)}
-        mode={aboutContactMode}
-      />
+        {isAboutContactOpen && (
+          <AboutContactModal
+            isOpen={isAboutContactOpen}
+            onClose={() => setIsAboutContactOpen(false)}
+            mode={aboutContactMode}
+          />
+        )}
 
-      <AuthModal
-        isOpen={isAuthOpen}
-        onClose={() => setIsAuthOpen(false)}
-        onTriggerToast={triggerToast}
-        onLoginSuccess={handleLoginSuccess}
-        currentUser={currentUser}
-        onLogout={handleLogout}
-      />
+        {isAuthOpen && (
+          <AuthModal
+            isOpen={isAuthOpen}
+            onClose={() => setIsAuthOpen(false)}
+            onTriggerToast={triggerToast}
+            onLoginSuccess={handleLoginSuccess}
+            currentUser={currentUser}
+            onLogout={handleLogout}
+          />
+        )}
+      </Suspense>
 
       <Toaster position="bottom-right" richColors />
     </div>

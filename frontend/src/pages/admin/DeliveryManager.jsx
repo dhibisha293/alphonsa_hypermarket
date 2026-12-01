@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { getOrders, getDeliveryAssignments, getDeliveryStaff, assignDelivery, updateDelivery, unassignDelivery } from '../../services/adminApi';
-import { Truck, Package, Search, MapPin, User, Loader2, CheckCircle2 } from 'lucide-react';
+import { getOrders, getDeliveryAssignments, getDeliveryStaff, assignDelivery, updateDelivery } from '../../services/adminApi';
+import { Truck, Package, MapPin, User, Loader2, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function DeliveryManager() {
@@ -15,10 +15,6 @@ export default function DeliveryManager() {
   const [selectedOrder, setSelectedOrder] = useState(null);
   
   const [assignForm, setAssignForm] = useState({ staff_user_id: '', notes: '' });
-
-  useEffect(() => {
-    fetchData();
-  }, [activeTab]);
 
   const fetchData = async () => {
     setLoading(true);
@@ -51,6 +47,37 @@ export default function DeliveryManager() {
     }
   };
 
+  useEffect(() => {
+    let active = true;
+    Promise.resolve().then(() => { if (active) setLoading(true); });
+    Promise.all([getDeliveryStaff(), getDeliveryAssignments()])
+      .then(async ([staffRes, assignRes]) => {
+        if (!active) return;
+        setStaffList(staffRes.data || []);
+        const assignedList = assignRes.data || [];
+        setAssignments(assignedList);
+
+        if (activeTab === 'unassigned') {
+          const ordersRes = await getOrders(1, 50);
+          if (!active) return;
+          const allOrders = ordersRes.data?.items || [];
+          const assignedOrderIds = assignedList.map(a => a.order_id);
+          const unassigned = allOrders.filter(o =>
+            !assignedOrderIds.includes(o.id) &&
+            ['confirmed', 'packing', 'dispatched'].includes(o.status)
+          );
+          setUnassignedOrders(unassigned);
+        }
+      })
+      .catch((err) => {
+        if (active) toast.error(err.message || "Failed to load data");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, [activeTab]);
+
   const handleAssignClick = (order) => {
     setSelectedOrder(order);
     setAssignForm({ staff_user_id: '', notes: '' });
@@ -81,6 +108,7 @@ export default function DeliveryManager() {
       toast.success("Delivery status updated!");
       setAssignments(prev => prev.map(a => a.id === assignmentId ? { ...a, status: newStatus } : a));
     } catch (err) {
+      console.error('Failed to update delivery status:', err);
       toast.error("Failed to update status");
     }
   };

@@ -40,7 +40,9 @@ export default function ProductsManager() {
   };
 
   useEffect(() => {
-    fetchCatalogData();
+    let active = true;
+    Promise.resolve().then(() => { if (active) fetchCatalogData(); });
+    return () => { active = false; };
   }, []);
 
   const handleFileUpload = async (e) => {

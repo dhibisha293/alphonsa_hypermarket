@@ -6,7 +6,7 @@ import ProductCard from '../../components/ProductCard';
 import ProductReviews from '../../components/ProductReviews';
 
 export default function ProductDetailPage() {
-  const { id, slug } = useParams();
+  const { id } = useParams();
   const navigate = useNavigate();
   const { 
     handleAddToCart, 
@@ -24,22 +24,26 @@ export default function ProductDetailPage() {
   const [activeTab, setActiveTab] = useState('description');
 
   useEffect(() => {
-    // Reset state when id changes
-    setLoading(true);
-    setError(null);
-    setQuantity(1);
-    setActiveTab('description');
-    
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      setLoading(true);
+      setError(null);
+      setQuantity(1);
+      setActiveTab('description');
+    });
+
     // Fetch product
     const fetchProductData = async () => {
       try {
         const res = await api.getProduct(id);
+        if (!active) return;
         if (res.success && res.data) {
           setProduct(res.data);
-          
+
           // Fetch related products in the same category
           const relRes = await api.getProducts({ category: res.data.category, limit: 5 });
-          if (relRes.success && relRes.data && relRes.data.products) {
+          if (active && relRes.success && relRes.data && relRes.data.products) {
             // Filter out the current product from related products
             const filtered = relRes.data.products.filter(p => p.id !== res.data.id).slice(0, 4);
             setRelatedProducts(filtered);
@@ -48,14 +52,14 @@ export default function ProductDetailPage() {
           setError('Product not found.');
         }
       } catch (err) {
-        setError(err.message || 'Error loading product.');
+        if (active) setError(err.message || 'Error loading product.');
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
-    
     fetchProductData();
     window.scrollTo(0, 0);
+    return () => { active = false; };
   }, [id]);
 
   if (loading) {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Truck, MapPin, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Truck, MapPin, Clock, ArrowRight } from 'lucide-react';
 
 export default function FreeDeliveryBanner({ onOpenLocation }) {
   return (

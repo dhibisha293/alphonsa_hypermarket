@@ -3,7 +3,7 @@ import { ShoppingBag, ArrowRight, MapPin, Truck, Gift, CheckCircle2, Sparkles, C
 
 const heroSlides = [
   {
-    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85',
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80&fm=webp',
     tile: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=500&q=85',
     label: 'FRESH MARKET PICKS',
     title: 'Fresh choices for every kind of day.',
@@ -123,6 +123,8 @@ export default function Hero({ onShopNow, onExploreCategories }) {
                         key={slide.image}
                         src={slide.image}
                         alt={slide.title}
+                        loading="eager"
+                        fetchPriority="high"
                   />
                       <div className="hero-collage-wash"></div>
                   <div className="hero-collage-copy">

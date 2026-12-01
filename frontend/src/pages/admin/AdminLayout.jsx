@@ -1,30 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Outlet, Navigate, Link, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, ShoppingBag, Package, LogOut, ArrowLeft } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Package, ArrowLeft } from 'lucide-react';
 import { toast, Toaster } from 'sonner';
 
 export default function AdminLayout() {
-  const [isAdmin, setIsAdmin] = useState(null);
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  useEffect(() => {
+  const [isAdmin] = useState(() => {
     const userStr = localStorage.getItem('alphonsa_user');
-    if (!userStr) {
-      setIsAdmin(false);
-      return;
-    }
+    if (!userStr) return false;
     try {
       const user = JSON.parse(userStr);
-      if (user.role === 'admin') {
-        setIsAdmin(true);
-      } else {
-        setIsAdmin(false);
-      }
+      return user.role === 'admin';
     } catch {
-      setIsAdmin(false);
+      return false;
     }
-  }, []);
+  });
+  const location = useLocation();
+  const navigate = useNavigate();
 
   if (isAdmin === null) return <div className="p-8">Loading Admin...</div>;
   if (isAdmin === false) {

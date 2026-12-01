@@ -13,19 +13,18 @@ export default function OrdersManager() {
   const [selectedOrder, setSelectedOrder] = useState(null);
 
   useEffect(() => {
-    fetchOrders(page);
-  }, [page]);
-
-  const fetchOrders = (currentPage) => {
-    setLoading(true);
-    getOrders(currentPage, pageSize)
+    let active = true;
+    Promise.resolve().then(() => { if (active) setLoading(true); });
+    getOrders(page, pageSize)
       .then(res => {
+        if (!active) return;
         setOrders(res.data?.items || []);
         setTotalOrders(res.data?.total || 0);
       })
-      .catch(err => toast.error(err.message || "Failed to load orders"))
-      .finally(() => setLoading(false));
-  };
+      .catch(err => { if (active) toast.error(err.message || "Failed to load orders"); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [page]);
 
   const handleStatusChange = async (orderId, newStatus) => {
     try {
@@ -36,6 +35,7 @@ export default function OrdersManager() {
         setSelectedOrder(prev => ({ ...prev, status: newStatus }));
       }
     } catch (err) {
+      console.error('Failed to update order status:', err);
       toast.error("Failed to update status");
     }
   };
