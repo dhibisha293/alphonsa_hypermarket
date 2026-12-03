@@ -47,7 +47,7 @@ export default function Hero({ onShopNow, onExploreCategories }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             {/* Left Column Content */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left animate-fade-in">
+            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               
               {/* Three Promotional Badges */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
@@ -91,7 +91,7 @@ export default function Hero({ onShopNow, onExploreCategories }) {
 
                 <button 
                   onClick={onExploreCategories}
-                  className="w-full sm:w-auto btn-secondary-white text-sm py-3.5 px-7 font-bold flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto btn-secondary-white text-sm py-3.5 px-7 font-bold flex items-center justify-center gap-2 border border-slate-200 hover:border-primary hover:text-primary rounded-full transition-colors"
                 >
                   <span>Explore Categories</span>
                 </button>

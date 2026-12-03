@@ -97,7 +97,7 @@ export default function Navbar({
                 <button 
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="mr-2 text-xs text-slate-400 hover:text-slate-600 bg-slate-200 rounded-full w-4 h-4 flex items-center justify-center"
+                  className="mr-2 text-xs text-slate-500 hover:text-slate-700 bg-slate-200 rounded-full w-5 h-5 flex items-center justify-center"
                   aria-label="Clear search"
                 >
                   ✕

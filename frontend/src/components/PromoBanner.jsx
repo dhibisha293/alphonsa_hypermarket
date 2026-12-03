@@ -8,8 +8,8 @@ export default function PromoBanner({ onSelectCategory }) {
   };
 
   return (
-    <section className="promo-banner">
-      <div className="container-custom promo-banner-inner">
+    <section className="promo-banner py-6">
+      <div className="container-custom promo-banner-inner bg-primary-dark text-white rounded-3xl p-7 sm:p-10 shadow-lg">
         <div>
           <span className="promo-banner-kicker">THE ALPHONSA SAVINGS EDIT</span>
           <h2>Big savings<br />are here.</h2>

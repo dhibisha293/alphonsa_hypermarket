@@ -23,25 +23,27 @@ export default function ProductCard({
   const productUrl = `/product/${product.id}/${createSlug(product.name)}`;
 
   return (
-    <div className="product-card group bg-white border border-slate-200 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 hover:shadow-xl hover:border-primary">
+    <div className="product-card group bg-white border border-slate-200/90 rounded-xl overflow-hidden transition-all duration-200 flex flex-col justify-between hover:shadow-md hover:border-primary/50">
       
       {/* Product Image Area */}
       <Link 
         to={productUrl}
-        className="product-img-container aspect-square bg-slate-50 relative overflow-hidden block"
+        className="product-img-container aspect-square bg-slate-50/70 border-b border-slate-100 relative overflow-hidden block"
       >
-        {/* Discount Badge */}
-        {product.discount > 0 && (
-          <span className="absolute top-2.5 left-2.5 z-10 bg-bright-red text-white font-extrabold text-[10px] px-2.5 py-0.5 rounded-full shadow-sm max-w-[calc(100%-45px)] truncate inline-block">
-            {product.discount}% OFF
-          </span>
-        )}
-
-        {/* Bestseller Badge */}
-        {product.isBestseller && (
-          <span className="absolute top-2.5 left-2.5 z-10 bg-yellow text-slate-900 font-bold text-[9px] px-2.5 py-0.5 rounded-full uppercase max-w-[calc(100%-45px)] truncate inline-block">
-            BESTSELLER
-          </span>
+        {/* Badges */}
+        {(product.discount > 0 || product.isBestseller) && (
+          <div className="absolute top-2.5 left-2.5 z-10 flex flex-col items-start gap-1 max-w-[calc(100%-48px)]">
+            {product.discount > 0 && (
+              <span className="bg-bright-red text-white font-extrabold text-[10px] px-2.5 py-0.5 rounded-full shadow-sm truncate">
+                {product.discount}% OFF
+              </span>
+            )}
+            {product.isBestseller && (
+              <span className="bg-yellow text-slate-900 font-bold text-[9px] px-2.5 py-0.5 rounded-full uppercase shadow-sm truncate">
+                BESTSELLER
+              </span>
+            )}
+          </div>
         )}
 
         {/* Wishlist Heart */}
@@ -69,7 +71,7 @@ export default function ProductCard({
             e.stopPropagation();
             onQuickView(product);
           }}
-          className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 bg-white/95 text-slate-800 hover:bg-primary hover:text-white font-bold text-[11px] px-4 py-1.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center gap-1 backdrop-blur-sm"
+          className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 bg-white/95 text-slate-800 hover:bg-primary hover:text-white font-bold text-[11px] px-4 py-1.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all duration-300 flex items-center gap-1 backdrop-blur-sm"
           aria-label={`Quick view ${product.name}`}
         >
           <Eye className="w-3 h-3" />

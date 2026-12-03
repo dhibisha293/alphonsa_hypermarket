@@ -193,14 +193,16 @@ export default function CartDrawer({
                     <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-full p-1">
                       <button 
                         onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
-                        className="w-6 h-6 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100"
+                        aria-label={`Decrease quantity of ${item.name}`}
+                        className="w-7 h-7 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
                       <span className="text-xs font-bold text-slate-800 w-4 text-center">{item.quantity}</span>
                       <button 
                         onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-                        className="w-6 h-6 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100"
+                        aria-label={`Increase quantity of ${item.name}`}
+                        className="w-7 h-7 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -208,7 +210,8 @@ export default function CartDrawer({
 
                     <button 
                       onClick={() => onRemoveItem(item.id)}
-                      className="p-1.5 text-slate-400 hover:text-rose-500 transition"
+                      aria-label={`Remove ${item.name} from cart`}
+                      className="p-2 text-slate-500 hover:text-rose-600 transition"
                       title="Remove item"
                     >
                       <Trash2 className="w-4 h-4" />
