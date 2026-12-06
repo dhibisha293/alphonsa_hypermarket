@@ -18,6 +18,10 @@ from app.routers import (
     admin,
     admin_catalog,
     admin_inventory,
+    admin_reports,
+    admin_promotions,
+    admin_delivery,
+    admin_suppliers,
     notifications,
     reviews,
     admin_reviews,
@@ -71,3 +75,7 @@ app.include_router(admin_inventory.router, prefix="/api")
 app.include_router(reviews.router,         prefix="/api")
 app.include_router(admin_reviews.router,   prefix="/api")
 app.include_router(notifications.router,   prefix="/api")
+app.include_router(admin_reports.router,   prefix="/api")
+app.include_router(admin_promotions.router, prefix="/api")
+app.include_router(admin_delivery.router,  prefix="/api")
+app.include_router(admin_suppliers.router, prefix="/api")

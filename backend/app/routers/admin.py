@@ -49,7 +49,7 @@ async def list_orders(page: int = 1, page_size: int = 20):
         # Fetch orders and order items, joining products for details
         orders_res = (
             supabase.table("orders")
-            .select("*, order_items(*, products(name, image, sku, barcode))", count="exact")
+            .select("*, order_items(*, products(name, image_url, sku, barcode))", count="exact")
             .order("created_at", desc=True)
             .range(offset, offset + page_size - 1)
             .execute()

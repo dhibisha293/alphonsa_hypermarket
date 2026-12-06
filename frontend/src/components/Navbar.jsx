@@ -49,7 +49,7 @@ export default function Navbar({
           </div>
           <div className="announcement-contact flex items-center gap-4">
             <span>📍 Kattathurai</span>
-            <button className="announcement-phone" onClick={onOpenContact}>☎ 8754944296</button>
+            <a href="tel:8754944296" className="announcement-phone hover:underline">☎ 8754944296</a>
           </div>
         </div>
       </div>
@@ -317,7 +317,7 @@ export default function Navbar({
             <div>
               <div className="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center text-slate-900 font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center text-white font-bold">
                     <ShoppingCart className="w-4 h-4" />
                   </div>
                   <span className="font-extrabold text-base text-primary-dark">Alphonsa</span>

@@ -46,7 +46,7 @@ export default function BakerySection({ onAddToCart, onToggleWishlist, wishlist,
 
         <div className="mb-8 rounded-2xl bg-primary-dark text-white p-6 md:p-8 relative shadow-md grid grid-cols-1 md:grid-cols-12 items-center gap-6">
           <div className="md:col-span-8 space-y-3">
-            <span className="bg-primary text-slate-900 font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase">
+            <span className="bg-primary text-white font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase">
               BAKERY SPECIAL
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-white">

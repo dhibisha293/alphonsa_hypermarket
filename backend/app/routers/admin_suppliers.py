@@ -46,8 +46,9 @@ class PurchaseOrderUpdate(BaseModel):
 @router.get("/suppliers")
 async def list_suppliers():
     try:
-        res = supabase.table("suppliers").select("*").order("name").execute()
-        return ok(data=res.data)
+        res = supabase.table("suppliers").select("*").execute()
+        suppliers = sorted(res.data or [], key=lambda s: (s.get("name") or s.get("company_name") or "").lower())
+        return ok(data=suppliers)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

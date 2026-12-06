@@ -40,23 +40,28 @@ async def get_sales_report(days: int = 30):
 @router.get("/inventory")
 async def get_inventory_report():
     try:
-        res = supabase.table("products").select("name, sku, category_id, stock_quantity, price, categories(name)").execute()
+        res = supabase.table("products").select("name, sku, category_label, stock_qty, price").execute()
         products = res.data or []
         
-        total_value = sum(p["stock_quantity"] * p["price"] for p in products)
-        total_items = sum(p["stock_quantity"] for p in products)
+        total_value = sum((p.get("stock_qty") or 0) * (p.get("price") or 0) for p in products)
+        total_items = sum((p.get("stock_qty") or 0) for p in products)
         
         # Top 10 lowest stock items
-        low_stock = sorted([p for p in products if p["stock_quantity"] < 20], key=lambda x: x["stock_quantity"])[:10]
+        low_stock = sorted(
+            [{**p, "stock_quantity": p.get("stock_qty") or 0} for p in products if (p.get("stock_qty") or 0) < 20],
+            key=lambda x: x["stock_quantity"]
+        )[:10]
         
         # Category breakdown
         cat_breakdown = {}
         for p in products:
-            cat_name = p.get("categories", {}).get("name") if p.get("categories") else "Uncategorized"
+            qty = p.get("stock_qty") or 0
+            price = p.get("price") or 0
+            cat_name = p.get("category_label") or "Uncategorized"
             if cat_name not in cat_breakdown:
                 cat_breakdown[cat_name] = {"category": cat_name, "value": 0, "quantity": 0}
-            cat_breakdown[cat_name]["value"] += p["stock_quantity"] * p["price"]
-            cat_breakdown[cat_name]["quantity"] += p["stock_quantity"]
+            cat_breakdown[cat_name]["value"] += qty * price
+            cat_breakdown[cat_name]["quantity"] += qty
             
         cat_list = sorted(list(cat_breakdown.values()), key=lambda x: x["value"], reverse=True)
         

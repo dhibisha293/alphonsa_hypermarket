@@ -19,14 +19,28 @@ class DeliveryAssignmentUpdate(BaseModel):
 @router.get("/delivery")
 async def list_delivery_assignments():
     try:
-        # Fetch assignments with order details and staff details
         res = (
             supabase.table("delivery_assignments")
-            .select("*, orders(order_number, delivery_address, total, status), profiles:staff_user_id(full_name)")
+            .select("*")
             .order("created_at", desc=True)
             .execute()
         )
-        return ok(data=res.data)
+        assignments = res.data or []
+        if assignments:
+            order_ids = list({a["order_id"] for a in assignments if a.get("order_id")})
+            staff_ids = list({a["staff_user_id"] for a in assignments if a.get("staff_user_id")})
+            orders_map = {}
+            profiles_map = {}
+            if order_ids:
+                ord_res = supabase.table("orders").select("id, order_number, delivery_address, total, status").in_("id", order_ids).execute()
+                orders_map = {o["id"]: o for o in (ord_res.data or [])}
+            if staff_ids:
+                prof_res = supabase.table("profiles").select("id, full_name").in_("id", staff_ids).execute()
+                profiles_map = {p["id"]: p for p in (prof_res.data or [])}
+            for a in assignments:
+                a["orders"] = orders_map.get(a.get("order_id"))
+                a["profiles"] = profiles_map.get(a.get("staff_user_id"))
+        return ok(data=assignments)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

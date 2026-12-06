@@ -23,7 +23,7 @@ async def get_cart(user=Depends(get_current_user)):
 async def add_to_cart(body: CartAddRequest, user=Depends(get_current_user)):
     # Check product exists
     product = supabase.table("products").select("id, stock_qty").eq("id", body.product_id).eq("is_active", True).maybe_single().execute()
-    if not product.data:
+    if not product or not product.data:
         raise HTTPException(status_code=404, detail="Product not found")
 
     # Upsert: if already in cart, increment qty
@@ -36,7 +36,7 @@ async def add_to_cart(body: CartAddRequest, user=Depends(get_current_user)):
         .execute()
     )
 
-    if existing.data:
+    if existing and existing.data:
         new_qty = existing.data["quantity"] + body.quantity
         supabase.table("cart_items").update({"quantity": new_qty}).eq("id", existing.data["id"]).execute()
     else:
@@ -51,18 +51,28 @@ async def add_to_cart(body: CartAddRequest, user=Depends(get_current_user)):
 
 @router.put("/{cart_item_id}", summary="Update cart item quantity")
 async def update_cart_item(cart_item_id: str, body: CartUpdateRequest, user=Depends(get_current_user)):
+    uid = str(user.id)
     if body.quantity <= 0:
-        # treat as delete
-        supabase.table("cart_items").delete().eq("id", cart_item_id).eq("user_id", str(user.id)).execute()
+        res = supabase.table("cart_items").delete().eq("id", cart_item_id).eq("user_id", uid).execute()
+        if not res.data:
+            supabase.table("cart_items").delete().eq("product_id", cart_item_id).eq("user_id", uid).execute()
         return ok(message="Item removed from cart")
 
     result = (
         supabase.table("cart_items")
         .update({"quantity": body.quantity})
         .eq("id", cart_item_id)
-        .eq("user_id", str(user.id))
+        .eq("user_id", uid)
         .execute()
     )
+    if not result.data:
+        result = (
+            supabase.table("cart_items")
+            .update({"quantity": body.quantity})
+            .eq("product_id", cart_item_id)
+            .eq("user_id", uid)
+            .execute()
+        )
     if not result.data:
         raise HTTPException(status_code=404, detail="Cart item not found")
     return ok(message="Cart updated")
@@ -70,7 +80,10 @@ async def update_cart_item(cart_item_id: str, body: CartUpdateRequest, user=Depe
 
 @router.delete("/{cart_item_id}", summary="Remove item from cart")
 async def remove_cart_item(cart_item_id: str, user=Depends(get_current_user)):
-    supabase.table("cart_items").delete().eq("id", cart_item_id).eq("user_id", str(user.id)).execute()
+    uid = str(user.id)
+    res = supabase.table("cart_items").delete().eq("id", cart_item_id).eq("user_id", uid).execute()
+    if not res.data:
+        supabase.table("cart_items").delete().eq("product_id", cart_item_id).eq("user_id", uid).execute()
     return ok(message="Item removed from cart")
 
 

@@ -17,7 +17,7 @@ function createSlug(name) {
 }
 
 // ── Mini ProductCard ──────────────────────────────────────────────────────────
-function GridCard({ product, onAddToCart }) {
+function GridCard({ product, onAddToCart, priority = false }) {
   const navigate = useNavigate();
   const inStock = product.stock_qty > 0;
 
@@ -30,7 +30,7 @@ function GridCard({ product, onAddToCart }) {
         onClick={() => navigate(`/product/${product.id}/${createSlug(product.name)}`)}
       >
         {product.discount > 0 && (
-          <span className="absolute top-2 left-2 z-10 bg-red-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+          <span className="absolute top-2 left-2 z-10 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">
             {product.discount}% OFF
           </span>
         )}
@@ -43,6 +43,7 @@ function GridCard({ product, onAddToCart }) {
           <img
             src={product.image}
             alt={product.name}
+            loading={priority ? 'eager' : 'lazy'}
             className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
@@ -53,19 +54,19 @@ function GridCard({ product, onAddToCart }) {
       </div>
 
       <div className="p-3 flex flex-col flex-1">
-        <p className="text-[10px] uppercase font-semibold text-primary/70 mb-1 tracking-wider">{product.categoryLabel}</p>
-        <h3
+        <p className="text-[10px] uppercase font-semibold text-primary mb-1 tracking-wider">{product.categoryLabel}</p>
+        <h2
           className="text-sm font-bold text-slate-900 leading-snug mb-2 line-clamp-2 cursor-pointer hover:text-primary transition"
           onClick={() => navigate(`/product/${product.id}/${createSlug(product.name)}`)}
         >
           {product.name}
-        </h3>
+        </h2>
 
         {product.rating > 0 && (
           <div className="flex items-center gap-1 mb-2">
             <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
             <span className="text-xs font-semibold text-slate-600">{Number(product.rating).toFixed(1)}</span>
-            {product.reviews > 0 && <span className="text-xs text-slate-400">({product.reviews})</span>}
+            {product.reviews > 0 && <span className="text-xs text-slate-500">({product.reviews})</span>}
           </div>
         )}
 
@@ -73,7 +74,7 @@ function GridCard({ product, onAddToCart }) {
           <div className="flex items-center gap-2 mb-2">
             <span className="text-base font-extrabold text-slate-900">₹{product.price}</span>
             {product.originalPrice > product.price && (
-              <span className="text-xs text-slate-400 line-through">₹{product.originalPrice}</span>
+              <span className="text-xs text-slate-500 line-through">₹{product.originalPrice}</span>
             )}
           </div>
           <button
@@ -337,13 +338,13 @@ export default function ProductListPage({ initialCategory = '', initialQuery = '
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Page Header */}
-      <div className="bg-white border-b border-slate-200">
-        <div className="container mx-auto px-4 max-w-7xl py-5">
+      <div className="bg-primary-dark text-white border-b border-emerald-900/60">
+        <div className="container mx-auto px-4 max-w-7xl py-6 sm:py-7">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
             <div>
-              <h1 className="text-2xl font-extrabold font-heading text-slate-900">{pageTitle}</h1>
+              <h1 className="text-2xl sm:text-3xl font-black font-heading text-white tracking-tight">{pageTitle}</h1>
               {!loading && (
-                <p className="text-sm text-slate-500 mt-0.5">
+                <p className="text-sm text-emerald-200 mt-1 font-medium">
                   {total} product{total !== 1 ? 's' : ''}{query ? ` for "${query}"` : ''}
                 </p>
               )}
@@ -351,13 +352,13 @@ export default function ProductListPage({ initialCategory = '', initialQuery = '
 
             {/* Search bar */}
             <div className="relative w-full sm:w-80">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-300" />
               <input
                 type="text"
                 value={inputValue}
                 onChange={e => handleSearchChange(e.target.value)}
                 placeholder="Search products, SKU, barcode..."
-                className="w-full pl-9 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 bg-slate-50"
+                className="w-full pl-10 pr-9 py-2.5 border border-white/20 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 bg-white shadow-sm"
               />
               {inputValue && (
                 <button
@@ -407,6 +408,7 @@ export default function ProductListPage({ initialCategory = '', initialQuery = '
               <div className="flex items-center gap-2 ml-auto">
                 <label className="text-sm text-slate-500 font-medium whitespace-nowrap">Sort by:</label>
                 <select
+                  aria-label="Sort products"
                   className="border border-slate-200 rounded-lg px-3 py-1.5 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
                   value={sort}
                   onChange={e => handleSortChange(e.target.value)}
@@ -460,10 +462,11 @@ export default function ProductListPage({ initialCategory = '', initialQuery = '
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
-                {products.map(product => (
+                {products.map((product, idx) => (
                   <GridCard
                     key={product.id}
                     product={product}
+                    priority={idx < 4}
                     onAddToCart={handleAddToCart}
                     onToggleWishlist={handleToggleWishlist}
                     isWishlisted={wishlist.some(w => w.id === product.id || w.product_id === product.id)}

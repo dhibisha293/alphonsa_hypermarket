@@ -85,8 +85,16 @@ async def login(body: LoginRequest, _: None = Depends(check_rate_limit)):
         if profile_res.data:
             role = profile_res.data.get("role", "customer")
             loyalty_points = profile_res.data.get("loyalty_points", 0)
-    except Exception as e:
+    except Exception:
         pass # fallback
+
+    if role != "admin":
+        try:
+            staff_res = supabase.table("staff_roles").select("role").eq("user_id", str(user.id)).execute()
+            if staff_res.data and any(r.get("role") == "SUPER_ADMIN" for r in staff_res.data):
+                role = "admin"
+        except Exception:
+            pass
 
     return ok(
         data={

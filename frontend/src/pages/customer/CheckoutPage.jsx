@@ -167,34 +167,34 @@ const CheckoutPage = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8 text-gray-800">Checkout</h1>
+      <h1 className="text-3xl font-black font-heading mb-8 text-slate-900">Checkout</h1>
       
-      {error && <div className="mb-6 p-4 bg-red-50 text-red-700 rounded-lg">{error}</div>}
+      {error && <div className="mb-6 p-4 bg-red-50 text-red-700 rounded-xl border border-red-200">{error}</div>}
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
           
           {/* Delivery Method */}
-          <section className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-            <h2 className="text-xl font-semibold mb-4">1. Delivery Method</h2>
-            <div className="flex space-x-4">
-              <label className={`flex-1 flex items-center p-4 border rounded-lg cursor-pointer ${deliveryMethod === 'DELIVERY' ? 'border-green-500 bg-green-50' : 'border-gray-200'}`}>
-                <input type="radio" name="deliveryMethod" value="DELIVERY" checked={deliveryMethod === 'DELIVERY'} onChange={(e) => setDeliveryMethod(e.target.value)} className="mr-3" />
-                <span className="font-medium">Home Delivery</span>
+          <section className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <h2 className="text-xl font-bold font-heading text-slate-900 mb-4">1. Delivery Method</h2>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <label className={`flex-1 flex items-center p-4 border rounded-xl cursor-pointer transition-colors ${deliveryMethod === 'DELIVERY' ? 'border-primary bg-emerald-50/70' : 'border-slate-200 hover:border-slate-300'}`}>
+                <input type="radio" name="deliveryMethod" value="DELIVERY" checked={deliveryMethod === 'DELIVERY'} onChange={(e) => setDeliveryMethod(e.target.value)} className="mr-3 accent-primary" />
+                <span className="font-semibold text-slate-900">Home Delivery</span>
               </label>
-              <label className={`flex-1 flex items-center p-4 border rounded-lg cursor-pointer ${deliveryMethod === 'PICKUP' ? 'border-green-500 bg-green-50' : 'border-gray-200'}`}>
-                <input type="radio" name="deliveryMethod" value="PICKUP" checked={deliveryMethod === 'PICKUP'} onChange={(e) => setDeliveryMethod(e.target.value)} className="mr-3" />
-                <span className="font-medium">Store Pickup</span>
+              <label className={`flex-1 flex items-center p-4 border rounded-xl cursor-pointer transition-colors ${deliveryMethod === 'PICKUP' ? 'border-primary bg-emerald-50/70' : 'border-slate-200 hover:border-slate-300'}`}>
+                <input type="radio" name="deliveryMethod" value="PICKUP" checked={deliveryMethod === 'PICKUP'} onChange={(e) => setDeliveryMethod(e.target.value)} className="mr-3 accent-primary" />
+                <span className="font-semibold text-slate-900">Store Pickup</span>
               </label>
             </div>
           </section>
 
           {/* Delivery Address */}
           {deliveryMethod === 'DELIVERY' && (
-            <section className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <section className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-semibold">2. Delivery Address</h2>
-                <button onClick={() => setShowAddressForm(!showAddressForm)} className="text-sm font-medium text-green-600 hover:text-green-700">
+                <h2 className="text-xl font-bold font-heading text-slate-900">2. Delivery Address</h2>
+                <button onClick={() => setShowAddressForm(!showAddressForm)} className="text-sm font-semibold text-primary hover:text-primary-dark">
                   + Add New Address
                 </button>
               </div>

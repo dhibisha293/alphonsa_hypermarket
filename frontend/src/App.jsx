@@ -1,6 +1,20 @@
 import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import PageLoader from './components/PageLoader';
+import { getProducts, getProduct } from './services/api';
+
+// Early route-aware prefetch (runs in parallel with lazy route chunk download)
+if (typeof window !== 'undefined') {
+  const path = window.location.pathname;
+  if (path === '/products' && !window.location.search) {
+    getProducts({ sort: 'newest', page: 1, limit: 24 }).catch(() => {});
+  } else {
+    const match = path.match(/^\/product\/([^/]+)/);
+    if (match?.[1]) {
+      getProduct(match[1]).catch(() => {});
+    }
+  }
+}
 
 // Layouts
 import CustomerLayout from './layouts/CustomerLayout';
@@ -15,6 +29,7 @@ const SearchPage = React.lazy(() => import('./pages/customer/SearchPage'));
 const CategoryPage = React.lazy(() => import('./pages/customer/CategoryPage'));
 const CheckoutPage = React.lazy(() => import('./pages/customer/CheckoutPage'));
 const OrderConfirmationPage = React.lazy(() => import('./pages/customer/OrderConfirmationPage'));
+const NotFoundPage = React.lazy(() => import('./pages/customer/NotFoundPage'));
 
 // Account Pages (Lazy Load)
 const AccountDashboard = React.lazy(() => import('./pages/customer/account/AccountDashboard'));
@@ -66,6 +81,7 @@ export default function App() {
           </Route>
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="order-confirmation/:id" element={<OrderConfirmationPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
         
         {/* Admin Routes */}

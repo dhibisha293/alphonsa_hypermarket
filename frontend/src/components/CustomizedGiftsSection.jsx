@@ -76,7 +76,7 @@ export default function CustomizedGiftsSection({
                 <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-3 left-3 right-3 p-3 bg-white/95 rounded-xl border border-slate-200 flex justify-between items-center text-xs font-bold text-primary-dark">
                   <span>Personalized Birthday & Anniversary Gifts</span>
-                  <span className="bg-primary text-slate-900 text-[10px] px-2 py-0.5 rounded-full">Kattathurai</span>
+                  <span className="bg-primary text-white text-[10px] px-2 py-0.5 rounded-full">Kattathurai</span>
                 </div>
               </div>
             </div>

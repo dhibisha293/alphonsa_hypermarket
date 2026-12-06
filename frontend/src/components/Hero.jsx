@@ -39,50 +39,47 @@ export default function Hero({ onShopNow, onExploreCategories }) {
   };
 
   return (
-    <section className="hero-stage py-8 md:py-12 bg-light-green">
-      <div className="container-custom">
-        {/* Soft Green Gradient Container with Rounded Corners */}
-        <div className="hero-panel relative overflow-hidden border border-slate-200 rounded-[32px] p-6 sm:p-10 md:p-14 shadow-md bg-white">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <section className="hero-stage text-white border-b border-emerald-900/60" style={{ background: '#022c22' }}>
+      <div className="container-custom py-8 sm:py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Column Content */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
               
-              {/* Three Promotional Badges */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                <span className="badge-light-green flex items-center gap-1.5 bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full text-[10px] font-bold border border-emerald-100">
-                  <MapPin className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>WELCOME TO ALPHONSA HYPERMARKET</span>
+              {/* Promotional Badges */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                <span className="inline-flex items-center gap-1.5 bg-emerald-900/80 text-emerald-100 px-3 py-1 rounded-full text-[11px] font-bold border border-emerald-700/60">
+                  <MapPin className="w-3.5 h-3.5 text-amber-400" />
+                  <span>KATTATHURAI</span>
                 </span>
-                <span className="badge-light-green flex items-center gap-1.5 bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full text-[10px] font-bold border border-emerald-100">
-                  <Truck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>🚚 FREE DELIVERY UP TO 3 KM</span>
+                <span className="inline-flex items-center gap-1.5 bg-emerald-900/80 text-emerald-100 px-3 py-1 rounded-full text-[11px] font-bold border border-emerald-700/60">
+                  <Truck className="w-3.5 h-3.5 text-amber-400" />
+                  <span>FREE DELIVERY UP TO 3 KM</span>
                 </span>
-                <span className="badge-light-green flex items-center gap-1.5 bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full text-[10px] font-bold border border-emerald-100">
-                  <Gift className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>🎁 CUSTOMIZED GIFTS AVAILABLE</span>
+                <span className="inline-flex items-center gap-1.5 bg-emerald-900/80 text-emerald-100 px-3 py-1 rounded-full text-[11px] font-bold border border-emerald-700/60">
+                  <Gift className="w-3.5 h-3.5 text-amber-400" />
+                  <span>CUSTOMIZED GIFTS</span>
                 </span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] text-slate-900 font-heading">
+              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.08] text-white font-heading">
                 Everything Your Family Needs.{' '}
-                <span className="text-primary block sm:inline">
+                <span className="text-amber-400 block sm:inline">
                   All Under One Roof.
                 </span>
               </h1>
 
               {/* Subheading */}
-              <p className="text-slate-600 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
+              <p className="text-emerald-100/90 text-sm sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
                 From everyday groceries and fresh produce to bakery treats, fashion, beauty, toys and gifts — discover more at Alphonsa Hypermarket, Kattathurai.
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
                 <button 
                   onClick={onShopNow}
-                  className="w-full sm:w-auto btn-neon text-sm py-3.5 px-8 font-bold flex items-center justify-center gap-2.5 shadow-lg shadow-primary/20 bg-primary hover:bg-primary-dark text-white rounded-full transition-all duration-300 hover:-translate-y-1"
+                  className="w-full sm:w-auto text-sm py-3.5 px-8 font-extrabold flex items-center justify-center gap-2.5 shadow-lg bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-full transition-colors cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Shop Now</span>
@@ -91,7 +88,7 @@ export default function Hero({ onShopNow, onExploreCategories }) {
 
                 <button 
                   onClick={onExploreCategories}
-                  className="w-full sm:w-auto btn-secondary-white text-sm py-3.5 px-7 font-bold flex items-center justify-center gap-2 border border-slate-200 hover:border-primary hover:text-primary rounded-full transition-colors"
+                  className="w-full sm:w-auto text-sm py-3.5 px-7 font-bold flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 rounded-full transition-colors cursor-pointer"
                 >
                   <span>Explore Categories</span>
                 </button>
@@ -151,9 +148,7 @@ export default function Hero({ onShopNow, onExploreCategories }) {
             </div>
 
           </div>
-
         </div>
-      </div>
     </section>
   );
 }

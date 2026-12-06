@@ -35,7 +35,7 @@ export default function Footer({ onSelectCategory, onOpenAbout, onOpenContact })
               </div>
             </div>
 
-            <p className="text-primary font-bold text-xs">
+            <p className="text-emerald-300 font-bold text-xs">
               "Everything You Need, All in One Place"
             </p>
 

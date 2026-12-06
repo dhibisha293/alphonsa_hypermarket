@@ -42,8 +42,8 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row font-sans selection:bg-emerald-500 selection:text-white">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-slate-900 text-white flex flex-col sticky top-0 h-auto md:h-screen z-20 shadow-xl">
-        <div className="p-6 border-b border-slate-800">
+      <aside className="w-full md:w-64 bg-primary-dark text-white flex flex-col sticky top-0 h-auto md:h-screen z-20 shadow-xl">
+        <div className="p-6 border-b border-emerald-900/60">
           <Link to="/admin" className="flex items-center gap-3 text-emerald-400">
             <span className="text-2xl font-heading font-extrabold tracking-tight">AdminPanel</span>
           </Link>

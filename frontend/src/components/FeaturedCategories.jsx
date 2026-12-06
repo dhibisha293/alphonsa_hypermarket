@@ -11,7 +11,7 @@ export default function FeaturedCategories() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-100/80 px-3.5 py-1 rounded-full border border-emerald-300">
+          <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 px-3.5 py-1 rounded-full border border-emerald-300">
             Curated Collections
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 font-heading mt-3">

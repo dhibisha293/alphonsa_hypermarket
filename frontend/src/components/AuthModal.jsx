@@ -52,7 +52,7 @@ export default function AuthModal({ isOpen, onClose, onTriggerToast, onLoginSucc
             {currentUser.role === 'admin' && (
               <button
                 onClick={() => { onClose(); window.location.href = '/admin'; }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 font-bold text-sm hover:bg-emerald-100 transition"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-sm hover:bg-emerald-100 transition"
               >
                 <LayoutDashboard className="w-4 h-4" />
                 Admin Dashboard

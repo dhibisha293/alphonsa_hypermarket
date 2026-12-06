@@ -143,7 +143,7 @@ export default function ProductDetailPage() {
             <div className="w-full lg:w-1/2 flex flex-col gap-4">
               <div className="relative aspect-square rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center p-8 group">
                 {product.discount > 0 && (
-                  <span className="absolute top-4 left-4 z-10 bg-bright-red text-white font-extrabold text-sm px-3 py-1 rounded-full shadow-md">
+                  <span className="absolute top-4 left-4 z-10 bg-red-600 text-white font-extrabold text-sm px-3 py-1 rounded-full shadow-md">
                     {product.discount}% OFF
                   </span>
                 )}
@@ -155,6 +155,8 @@ export default function ProductDetailPage() {
                 <img 
                   src={product.image} 
                   alt={product.name}
+                  loading="eager"
+                  fetchPriority="high"
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -174,7 +176,7 @@ export default function ProductDetailPage() {
                 <span className="uppercase text-primary font-extrabold bg-light-green px-2.5 py-1 rounded text-[10px] tracking-wider">
                   {product.categoryLabel}
                 </span>
-                <span className="text-xs font-semibold text-slate-400 bg-slate-100 px-2 py-1 rounded">
+                <span className="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded">
                   {product.unit}
                 </span>
               </div>
@@ -208,7 +210,7 @@ export default function ProductDetailPage() {
                     ₹{product.price}
                   </span>
                   {product.originalPrice > product.price && (
-                    <span className="text-lg font-bold text-slate-400 line-through mb-1">
+                    <span className="text-lg font-bold text-slate-500 line-through mb-1">
                       ₹{product.originalPrice}
                     </span>
                   )}
@@ -221,7 +223,7 @@ export default function ProductDetailPage() {
               </p>
 
               <div className="flex items-center gap-3 mb-8">
-                <div className={`flex items-center gap-1.5 font-bold text-sm px-3 py-1.5 rounded-full ${inStock ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-500'}`}>
+                <div className={`flex items-center gap-1.5 font-bold text-sm px-3 py-1.5 rounded-full ${inStock ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'}`}>
                   {inStock ? <Check className="w-4 h-4" /> : <Info className="w-4 h-4" />}
                   <span>{inStock ? 'In Stock' : 'Out of Stock'}</span>
                 </div>
@@ -238,6 +240,7 @@ export default function ProductDetailPage() {
                   <button 
                     onClick={() => setQuantity(q => Math.max(1, q - 1))}
                     disabled={!inStock}
+                    aria-label="Decrease quantity"
                     className="w-10 h-10 rounded-full flex items-center justify-center text-slate-600 hover:bg-white hover:shadow-sm transition disabled:opacity-50"
                   >
                     <Minus className="w-4 h-4" />
@@ -248,6 +251,7 @@ export default function ProductDetailPage() {
                   <button 
                     onClick={() => setQuantity(q => Math.min(product.stock_qty, q + 1))}
                     disabled={!inStock || quantity >= product.stock_qty}
+                    aria-label="Decrease quantity"
                     className="w-10 h-10 rounded-full flex items-center justify-center text-slate-600 hover:bg-white hover:shadow-sm transition disabled:opacity-50"
                   >
                     <Plus className="w-4 h-4" />
@@ -296,7 +300,7 @@ export default function ProductDetailPage() {
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Genuine</h4>
+                    <h2 className="font-bold text-slate-900 text-sm">Genuine</h2>
                     <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">100% Authentic</p>
                   </div>
                 </div>
@@ -305,7 +309,7 @@ export default function ProductDetailPage() {
                     <Truck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Fast Delivery</h4>
+                    <h2 className="font-bold text-slate-900 text-sm">Fast Delivery</h2>
                     <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Same Day</p>
                   </div>
                 </div>
@@ -314,7 +318,7 @@ export default function ProductDetailPage() {
                     <RefreshCw className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Easy Returns</h4>
+                    <h2 className="font-bold text-slate-900 text-sm">Easy Returns</h2>
                     <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">No Questions</p>
                   </div>
                 </div>

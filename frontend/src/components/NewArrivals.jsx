@@ -27,7 +27,7 @@ export default function NewArrivals({ onAddToCart, onToggleWishlist, wishlist, o
         {/* Header */}
         <div className="flex items-end justify-between mb-8">
           <div>
-            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-100/80 px-3 py-1 rounded-full border border-emerald-300">
+            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 px-3 py-1 rounded-full border border-emerald-300">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Just In Stock</span>
             </span>
