@@ -33,18 +33,17 @@ export default function CategorySection() {
         </div>
 
         {/* Responsive Grid: 6 per row desktop, 4 tablet, 2 mobile */}
-        <div className="category-rail no-scrollbar">
+        <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-8 lg:grid-cols-10 gap-3">
           
           {/* All Categories Option */}
           <button
             onClick={() => navigate('/products')}
-            className={`category-card p-3.5 rounded-2xl bg-white border transition-all duration-300 flex flex-col items-center justify-center group hover:-translate-y-1 hover:border-primary hover:shadow-md border-slate-200`}
+            className="flex flex-col items-center text-center group cursor-pointer"
           >
-            <div className="w-14 h-14 rounded-xl bg-primary-dark text-white flex items-center justify-center text-2xl mb-2 group-hover:scale-105 transition duration-300">
+            <div className="w-full aspect-square rounded-xl bg-[#f4f6fb] text-[#0c831f] flex items-center justify-center text-2xl mb-1.5 group-hover:scale-105 transition duration-200">
               🏬
             </div>
-            <span className="text-xs font-bold text-slate-900 group-hover:text-primary-dark">All Categories</span>
-            <span className="text-[10px] text-slate-500">View All</span>
+            <span className="text-xs font-semibold text-[#1c1c1c] leading-tight line-clamp-2">All Categories</span>
           </button>
 
           {/* 18 Categories */}
@@ -53,9 +52,9 @@ export default function CategorySection() {
               <button
                 key={cat.id}
                 onClick={() => navigate(`/category/${cat.slug}`)}
-                className={`category-card p-3.5 rounded-2xl bg-white border transition-all duration-300 flex flex-col items-center justify-center group hover:-translate-y-1 hover:border-primary hover:shadow-md border-slate-200`}
+                className="flex flex-col items-center text-center group cursor-pointer"
               >
-                <div className="relative w-14 h-14 rounded-xl overflow-hidden mb-2 bg-slate-50">
+                <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-1.5 bg-[#f4f6fb] p-1.5">
                   <img 
                     src={cat.image} 
                     alt={cat.name}

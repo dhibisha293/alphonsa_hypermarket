@@ -39,23 +39,9 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200 h-[72px] sm:h-auto">
-      {/* Top Banner Announcement */}
-      <div className="announcement-bar bg-primary-dark text-white text-xs py-1.5 px-4 hidden sm:block">
-        <div className="container-custom flex justify-between items-center w-full">
-          <div className="announcement-message flex items-center gap-3">
-            <span className="announcement-pill">🚚 FREE DELIVERY UP TO 3 KM</span>
-            <span className="announcement-gift">🎁 Customized gifts available</span>
-          </div>
-          <div className="announcement-contact flex items-center gap-4">
-            <span>📍 Kattathurai</span>
-            <a href="tel:8754944296" className="announcement-phone hover:underline">☎ 8754944296</a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Sticky Navbar */}
-      <div className="main-navbar py-2.5 px-4 bg-white">
+    <header className="sticky top-0 z-40 w-full bg-white border-b border-[#eeeeee]">
+      {/* Main Sticky Navbar (Blinkit-style single row) */}
+      <div className="main-navbar py-3 px-4 bg-white">
         <div className="container-custom flex items-center justify-between gap-4 h-[52px]">
           
           {/* Left: Brand Logo & Icon */}

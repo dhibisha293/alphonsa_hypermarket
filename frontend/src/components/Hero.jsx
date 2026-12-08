@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShoppingBag, ArrowRight, MapPin, Truck, Gift, CheckCircle2, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MapPin, Truck, Gift, CheckCircle2, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const heroSlides = [
   {
@@ -39,9 +39,10 @@ export default function Hero({ onShopNow, onExploreCategories }) {
   };
 
   return (
-    <section className="hero-stage text-white border-b border-emerald-900/60" style={{ background: '#022c22' }}>
-      <div className="container-custom py-8 sm:py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <section className="bg-white py-4 sm:py-6">
+      <div className="container-custom">
+        <div className="rounded-2xl overflow-hidden text-white p-6 sm:p-10 lg:p-12" style={{ background: '#0c831f' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             
             {/* Left Column Content */}
             <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
@@ -79,11 +80,9 @@ export default function Hero({ onShopNow, onExploreCategories }) {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
                 <button 
                   onClick={onShopNow}
-                  className="w-full sm:w-auto text-sm py-3.5 px-8 font-extrabold flex items-center justify-center gap-2.5 shadow-lg bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-full transition-colors cursor-pointer"
+                  className="w-full sm:w-auto text-sm py-2.5 px-6 font-bold flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-[#1c1c1c] rounded-lg transition-colors cursor-pointer shadow-sm"
                 >
-                  <ShoppingBag className="w-4 h-4" />
                   <span>Shop Now</span>
-                  <ArrowRight className="w-4 h-4" />
                 </button>
 
                 <button 
@@ -149,6 +148,7 @@ export default function Hero({ onShopNow, onExploreCategories }) {
 
           </div>
         </div>
+      </div>
     </section>
   );
 }

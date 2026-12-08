@@ -11,18 +11,18 @@
 }
 
 :root {
-  --primary: #065f46;
-  --primary-dark: #022c22;
-  --dark: #0f172a;
+  --primary: #0c831f;
+  --primary-dark: #096617;
+  --dark: #1c1c1c;
   --white: #ffffff;
-  --bright-red: #ef4444;
+  --bright-red: #dc2626;
   --dark-red: #991b1b;
-  --yellow: #f59e0b;
-  --light-green: #f0fdf4;
-  --light-gray: #f8fafc;
-  --border: #e2e8f0;
-  --line: #e2e8f0;
-  --muted: #64748b;
+  --yellow: #f8cb46;
+  --light-green: #f7fff9;
+  --light-gray: #f8f8f8;
+  --border: #e8e8e8;
+  --line: #e8e8e8;
+  --muted: #666666;
   --font-family: 'Inter', sans-serif;
   --radius-card: 20px;
   --radius-pill: 9999px;

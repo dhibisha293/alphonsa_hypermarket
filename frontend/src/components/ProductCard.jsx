@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart, ShoppingCart, Eye, Star, Check } from 'lucide-react';
+import { Heart, Eye, Star, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function ProductCard({ 
@@ -23,7 +23,7 @@ export default function ProductCard({
   const productUrl = `/product/${product.id}/${createSlug(product.name)}`;
 
   return (
-    <div className="product-card group bg-white border border-slate-200/90 rounded-xl overflow-hidden transition-all duration-200 flex flex-col justify-between hover:shadow-md hover:border-primary/50">
+    <div className="product-card group bg-white border border-[#e8e8e8] rounded-xl overflow-hidden transition-colors duration-150 flex flex-col justify-between hover:border-[#0c831f]">
       
       {/* Product Image Area */}
       <Link 
@@ -134,21 +134,20 @@ export default function ProductCard({
 
           <button
             onClick={handleAdd}
-            className={`btn-add-cart text-xs py-1.5 px-4 rounded-full font-bold transition flex items-center gap-1.5 ${
-              added ? 'bg-primary-dark text-white' : 'bg-primary text-white hover:bg-primary-dark shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30'
+            className={`btn-add-cart text-xs py-1.5 px-4 rounded-lg font-bold transition flex items-center gap-1 cursor-pointer ${
+              added
+                ? 'bg-[#0c831f] text-white border border-[#0c831f]'
+                : 'bg-[#f7fff9] text-[#0c831f] border border-[#0c831f] hover:bg-[#0c831f] hover:text-white'
             }`}
             aria-label={`Add ${product.name} to cart`}
           >
             {added ? (
               <>
                 <Check className="w-3.5 h-3.5" />
-                <span>Added</span>
+                <span>ADDED</span>
               </>
             ) : (
-              <>
-                <ShoppingCart className="w-3.5 h-3.5" />
-                <span>Add</span>
-              </>
+              <span>ADD</span>
             )}
           </button>
         </div>
