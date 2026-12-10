@@ -119,6 +119,13 @@ export const getDeliveryStaff = async () => {
   return await adminRequest('/admin/delivery/staff');
 };
 
+export const createDeliveryStaff = async (data) => {
+  return await adminRequest('/admin/delivery/staff', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+};
+
 export const assignDelivery = async (data) => {
   return await adminRequest('/admin/delivery', {
     method: 'POST',

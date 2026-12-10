@@ -58,11 +58,27 @@ const CheckoutPage = () => {
     Promise.all([getCart(), getAddresses()])
       .then(([cartRes, addressRes]) => {
         if (!active) return;
-        if (!cartRes.data?.items?.length) {
-          navigate('/cart');
+        const cartList = Array.isArray(cartRes.data) ? cartRes.data : (cartRes.data?.items || []);
+        if (!cartList.length) {
+          navigate('/products');
           return;
         }
-        setCart(cartRes.data);
+        const normalizedItems = cartList.map(item => ({
+          ...item,
+          product: item.product || {
+            id: item.product_id || item.id,
+            name: item.name || 'Product',
+            price: Number(item.price || 0),
+            image: item.image || '',
+          },
+        }));
+        const normalizedCart = Array.isArray(cartRes.data)
+          ? {
+              items: normalizedItems,
+              subtotal: normalizedItems.reduce((sum, item) => sum + Number(item.product.price || 0) * Number(item.quantity || 1), 0),
+            }
+          : cartRes.data;
+        setCart(normalizedCart);
         setAddresses(addressRes.data || []);
 
         const defaultAddr = addressRes.data?.find(a => a.is_default);
@@ -134,6 +150,13 @@ const CheckoutPage = () => {
         delivery_date: deliveryDate || null,
         delivery_time_slot: deliveryTimeSlot || null
       };
+
+      if (deliveryMethod === 'DELIVERY' && !selectedAddressId) {
+        setError('Please add or select a delivery address before placing your order.');
+        if (addresses.length === 0) setShowAddressForm(true);
+        setOrderPlacing(false);
+        return;
+      }
 
       const res = await placeOrder(orderPayload);
       if (res.data) {

@@ -60,6 +60,30 @@ async def get_delivery_staff():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.post("/delivery/staff")
+async def create_delivery_staff(data: dict):
+    try:
+        full_name = (data.get("full_name") or "").strip()
+        email = (data.get("email") or "").strip()
+        password = data.get("password") or "Password123"
+        if not full_name or not email:
+            raise HTTPException(status_code=400, detail="Full name and email are required")
+
+        auth_res = supabase.auth.admin.create_user({
+            "email": email,
+            "password": password,
+            "email_confirm": True,
+            "user_metadata": {"full_name": full_name}
+        })
+        uid = auth_res.user.id
+        supabase.table("profiles").update({"full_name": full_name}).eq("id", uid).execute()
+        supabase.table("staff_roles").insert({"user_id": uid, "role": "DELIVERY_STAFF"}).execute()
+        return ok(data={"id": uid, "full_name": full_name, "email": email}, message="Delivery staff created successfully")
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
 @router.post("/delivery")
 async def assign_delivery(data: DeliveryAssignmentCreate):
     try:
@@ -83,7 +107,28 @@ async def update_delivery(assignment_id: str, data: DeliveryAssignmentUpdate):
         res = supabase.table("delivery_assignments").update(payload).eq("id", assignment_id).execute()
         if not res.data:
             raise HTTPException(status_code=404, detail="Assignment not found")
-        return ok(data=res.data[0], message="Delivery updated successfully")
+
+        assignment = res.data[0]
+        new_delivery_status = payload.get("status")
+        order_id = assignment.get("order_id")
+        if order_id and new_delivery_status:
+            status_map = {
+                "ASSIGNED": "confirmed",
+                "ACCEPTED": "confirmed",
+                "PICKED_UP": "packing",
+                "OUT_FOR_DELIVERY": "dispatched",
+                "DELIVERED": "delivered",
+            }
+            mapped_order_status = status_map.get(new_delivery_status)
+            if mapped_order_status:
+                order_update = {"status": mapped_order_status}
+                if new_delivery_status == "DELIVERED":
+                    order_res = supabase.table("orders").select("payment_method").eq("id", order_id).maybe_single().execute()
+                    if order_res.data and (order_res.data.get("payment_method") or "").upper() == "COD":
+                        order_update["payment_status"] = "PAID"
+                supabase.table("orders").update(order_update).eq("id", order_id).execute()
+
+        return ok(data=assignment, message="Delivery updated successfully")
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

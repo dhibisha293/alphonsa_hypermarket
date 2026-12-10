@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { getOrders, getDeliveryAssignments, getDeliveryStaff, assignDelivery, updateDelivery } from '../../services/adminApi';
-import { Truck, Package, MapPin, User, Loader2, CheckCircle2 } from 'lucide-react';
+import { getOrders, getDeliveryAssignments, getDeliveryStaff, createDeliveryStaff, assignDelivery, updateDelivery } from '../../services/adminApi';
+import { Truck, Package, MapPin, User, Loader2, CheckCircle2, UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function DeliveryManager() {
@@ -15,6 +15,25 @@ export default function DeliveryManager() {
   const [selectedOrder, setSelectedOrder] = useState(null);
   
   const [assignForm, setAssignForm] = useState({ staff_user_id: '', notes: '' });
+  const [showStaffModal, setShowStaffModal] = useState(false);
+  const [staffForm, setStaffForm] = useState({ full_name: '', email: '', password: 'Password123' });
+  const [savingStaff, setSavingStaff] = useState(false);
+
+  const handleCreateStaff = async (e) => {
+    e.preventDefault();
+    setSavingStaff(true);
+    try {
+      await createDeliveryStaff(staffForm);
+      toast.success('Delivery boy created successfully');
+      setShowStaffModal(false);
+      setStaffForm({ full_name: '', email: '', password: 'Password123' });
+      fetchData();
+    } catch (err) {
+      toast.error(err.message || 'Failed to create delivery boy');
+    } finally {
+      setSavingStaff(false);
+    }
+  };
 
   const fetchData = async () => {
     setLoading(true);
@@ -137,7 +156,14 @@ export default function DeliveryManager() {
           </h2>
           <p className="text-xs text-slate-500 mt-1">Assign orders to delivery staff and track progress.</p>
         </div>
-        <div className="flex bg-slate-100 p-1 rounded-lg">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => setShowStaffModal(true)}
+            className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 shadow-sm transition-colors"
+          >
+            <UserPlus className="w-4 h-4" /> Add Delivery Boy
+          </button>
+          <div className="flex bg-slate-100 p-1 rounded-lg">
           <button
             onClick={() => setActiveTab('unassigned')}
             className={`px-4 py-2 text-sm font-bold rounded-md flex items-center gap-2 transition-all ${activeTab === 'unassigned' ? 'bg-white text-emerald-600 shadow' : 'text-slate-500 hover:text-slate-700'}`}
@@ -153,6 +179,7 @@ export default function DeliveryManager() {
           >
             <Truck className="w-4 h-4" /> Active Deliveries
           </button>
+        </div>
         </div>
       </div>
 
@@ -317,6 +344,67 @@ export default function DeliveryManager() {
               <button onClick={() => setShowAssignModal(false)} className="px-4 py-2 text-sm font-bold text-slate-600 hover:bg-slate-200 rounded-lg transition-colors">Cancel</button>
               <button form="assignForm" type="submit" disabled={!assignForm.staff_user_id} className="px-4 py-2 text-sm font-bold bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg disabled:opacity-50 transition-colors">Assign Order</button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {showStaffModal && (
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+            <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <UserPlus className="w-5 h-5 text-emerald-600" /> Add Delivery Boy
+            </h3>
+            <form onSubmit={handleCreateStaff} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                <input
+                  type="text"
+                  required
+                  value={staffForm.full_name}
+                  onChange={e => setStaffForm({ ...staffForm, full_name: e.target.value })}
+                  placeholder="e.g. Suresh Kumar"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Email</label>
+                <input
+                  type="email"
+                  required
+                  value={staffForm.email}
+                  onChange={e => setStaffForm({ ...staffForm, email: e.target.value })}
+                  placeholder="delivery2@alphonsa.com"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={staffForm.password}
+                  onChange={e => setStaffForm({ ...staffForm, password: e.target.value })}
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowStaffModal(false)}
+                  className="px-4 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-lg"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingStaff}
+                  className="px-4 py-2 text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg disabled:opacity-50"
+                >
+                  {savingStaff ? 'Creating...' : 'Create Staff'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

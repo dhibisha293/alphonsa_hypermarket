@@ -152,25 +152,25 @@ export default function AccountOrderDetail() {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between text-slate-600">
                 <span>Subtotal</span>
-                <span>₹{order.subtotal.toFixed(2)}</span>
+                <span>₹{Number(order.subtotal ?? 0).toFixed(2)}</span>
               </div>
               {order.discount_amount > 0 && (
                 <div className="flex justify-between text-green-600">
                   <span>Discount {order.promo_code && `(${order.promo_code})`}</span>
-                  <span>-₹{order.discount_amount.toFixed(2)}</span>
+                  <span>-₹{Number(order.discount_amount ?? 0).toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between text-slate-600">
                 <span>Delivery Fee</span>
-                <span>₹{order.shipping_fee.toFixed(2)}</span>
+                <span>₹{Number(order.shipping_fee ?? 0).toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-slate-600">
                 <span>Tax</span>
-                <span>₹{order.tax_amount.toFixed(2)}</span>
+                <span>₹{Number(order.tax_amount ?? 0).toFixed(2)}</span>
               </div>
               <div className="pt-3 border-t border-slate-200 flex justify-between font-bold text-lg text-slate-900">
                 <span>Total</span>
-                <span>₹{order.total_amount.toFixed(2)}</span>
+                <span>₹{Number(order.total_amount ?? order.total ?? 0).toFixed(2)}</span>
               </div>
             </div>
           </div>

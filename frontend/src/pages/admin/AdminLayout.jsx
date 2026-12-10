@@ -82,6 +82,18 @@ export default function AdminLayout() {
             <ArrowLeft className="w-5 h-5 text-slate-400" />
             Back to Store
           </button>
+          <button
+            onClick={() => {
+              localStorage.removeItem('alphonsa_token');
+              localStorage.removeItem('alphonsa_user');
+              toast.success('Logged out');
+              navigate('/');
+            }}
+            className="flex w-full items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all text-sm font-semibold"
+          >
+            <ArrowLeft className="w-5 h-5 text-red-400" />
+            Logout
+          </button>
         </div>
       </aside>
 

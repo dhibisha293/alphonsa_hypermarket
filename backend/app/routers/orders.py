@@ -201,11 +201,14 @@ async def place_order(body: PlaceOrderRequest, user=Depends(get_current_user)):
     net_points_change = points_earned - points_redeemed
 
     if net_points_change != 0:
-        profile_res = supabase.table("profiles").select("loyalty_points").eq("id", str(user.id)).single().execute()
-        if profile_res.data:
-            current_pts = profile_res.data.get("loyalty_points", 0)
-            new_pts = max(0, current_pts + net_points_change)
-            supabase.table("profiles").update({"loyalty_points": new_pts}).eq("id", str(user.id)).execute()
+        try:
+            profile_res = supabase.table("profiles").select("loyalty_points").eq("id", str(user.id)).single().execute()
+            if profile_res.data:
+                current_pts = profile_res.data.get("loyalty_points", 0)
+                new_pts = max(0, current_pts + net_points_change)
+                supabase.table("profiles").update({"loyalty_points": new_pts}).eq("id", str(user.id)).execute()
+        except Exception:
+            pass
 
     # 11. Clear ONLY purchased items from cart
     supabase.table("cart_items").delete().eq("user_id", str(user.id)).in_("product_id", product_ids).execute()

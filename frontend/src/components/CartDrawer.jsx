@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, Sparkles, CheckCircle2, ShoppingCart } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as api from '../services/api';
@@ -14,6 +15,7 @@ export default function CartDrawer({
   onOrderPlaced,
   triggerToast
 }) {
+  const navigate = useNavigate();
   const [promoCode, setPromoCode] = useState('');
   const [discount, setDiscount] = useState(0);
   const [appliedCode, setAppliedCode] = useState('');
@@ -314,7 +316,10 @@ export default function CartDrawer({
                 </div>
 
                 <button
-                  onClick={handleCheckout}
+                  onClick={() => {
+                    onClose();
+                    navigate('/checkout');
+                  }}
                   disabled={isCheckingOut}
                   className="w-full btn-neon py-3.5 text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30"
                 >

@@ -38,8 +38,8 @@ async def register(body: RegisterRequest, _: None = Depends(check_rate_limit)):
             }
         })
     except Exception as e:
-        # Sanitize error to prevent leaking sensitive details
-        raise HTTPException(status_code=400, detail="Registration failed. Please check your details.")
+        msg = str(e).strip() or "Registration failed. Please check your details."
+        raise HTTPException(status_code=400, detail=msg)
 
     if response.user is None:
         raise HTTPException(status_code=400, detail="Registration failed. Please check your details.")
