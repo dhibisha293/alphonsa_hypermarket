@@ -251,7 +251,7 @@ export default function ProductDetailPage() {
                   <button 
                     onClick={() => setQuantity(q => Math.min(product.stock_qty, q + 1))}
                     disabled={!inStock || quantity >= product.stock_qty}
-                    aria-label="Decrease quantity"
+                    aria-label="Increase quantity"
                     className="w-10 h-10 rounded-full flex items-center justify-center text-slate-600 hover:bg-white hover:shadow-sm transition disabled:opacity-50"
                   >
                     <Plus className="w-4 h-4" />

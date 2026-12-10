@@ -35,7 +35,7 @@ async def add_to_wishlist(body: WishlistAddRequest, user=Depends(get_current_use
         .maybe_single()
         .execute()
     )
-    if existing.data:
+    if existing and existing.data:
         return ok(message="Already in wishlist")
 
     supabase.table("wishlist_items").insert({

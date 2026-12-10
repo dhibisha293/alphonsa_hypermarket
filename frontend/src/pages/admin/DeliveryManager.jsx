@@ -30,13 +30,13 @@ export default function DeliveryManager() {
       if (activeTab === 'unassigned') {
         // Fetch recent orders
         const ordersRes = await getOrders(1, 50); // Fetch up to 50 for admin assigning
-        const allOrders = ordersRes.data?.items || [];
+        const allOrders = ordersRes.data?.items || ordersRes.data || [];
         
         // Filter out orders that already have an assignment
         const assignedOrderIds = assignedList.map(a => a.order_id);
         const unassigned = allOrders.filter(o => 
           !assignedOrderIds.includes(o.id) && 
-          ['confirmed', 'packing', 'dispatched'].includes(o.status)
+          ['pending', 'confirmed', 'packing', 'dispatched'].includes((o.status || '').toLowerCase())
         );
         setUnassignedOrders(unassigned);
       }
@@ -131,6 +131,9 @@ export default function DeliveryManager() {
         <div>
           <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
             <Truck className="w-5 h-5 text-emerald-600" /> Delivery Management
+            <span className="ml-2 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              3 KM Radius • Kattathurai
+            </span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">Assign orders to delivery staff and track progress.</p>
         </div>

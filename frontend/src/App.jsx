@@ -65,6 +65,7 @@ export default function App() {
         {/* Customer Routes */}
         <Route path="/" element={<CustomerLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="login" element={<HomePage />} />
           <Route path="product/:id/:slug" element={<ProductDetailPage />} />
           <Route path="products" element={<ProductListPage pageTitle="All Products" />} />
           <Route path="category/:slug" element={<CategoryPage />} />

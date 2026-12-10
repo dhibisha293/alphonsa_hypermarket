@@ -84,7 +84,7 @@ export default function CustomerLayout() {
   // When user logs in/out, refresh cart and wishlist from backend
   useEffect(() => {
     let active = true;
-    if (currentUser) {
+    if (currentUser && localStorage.getItem('alphonsa_token')) {
       Promise.all([api.getCart(), api.getWishlist()])
         .then(([cartRes, wishRes]) => {
           if (!active) return;
@@ -111,7 +111,7 @@ export default function CustomerLayout() {
 
   const handleOrderPlaced = async () => {
     await loadCartFromBackend();
-    if (currentUser) {
+    if (currentUser && localStorage.getItem('alphonsa_token')) {
       try {
         const res = await api.getMe();
         if (res.success && res.data) {
@@ -137,7 +137,7 @@ export default function CustomerLayout() {
   const handleAddToCart = async (product) => {
     const qtyToAdd = product.quantity || 1;
 
-    if (currentUser) {
+    if (currentUser && localStorage.getItem('alphonsa_token')) {
       try {
         await api.addToCart(product.id, qtyToAdd);
         await loadCartFromBackend();
@@ -163,7 +163,7 @@ export default function CustomerLayout() {
   const handleUpdateQuantity = async (productId, newQty) => {
     if (newQty <= 0) { handleRemoveFromCart(productId); return; }
 
-    if (currentUser) {
+    if (currentUser && localStorage.getItem('alphonsa_token')) {
       const item = cartItems.find(i => i.id === productId || i.product_id === productId);
       if (item) {
         try {
@@ -181,7 +181,7 @@ export default function CustomerLayout() {
   };
 
   const handleRemoveFromCart = async (productId) => {
-    if (currentUser) {
+    if (currentUser && localStorage.getItem('alphonsa_token')) {
       const item = cartItems.find(i => i.id === productId || i.product_id === productId);
       if (item) {
         try {
@@ -197,7 +197,7 @@ export default function CustomerLayout() {
   };
 
   const handleClearCart = async () => {
-    if (currentUser) {
+    if (currentUser && localStorage.getItem('alphonsa_token')) {
       try { await api.clearCart(); } catch (err) { console.error('Failed to clear cart:', err); }
     }
     setCartItems([]);
@@ -207,7 +207,7 @@ export default function CustomerLayout() {
   const handleToggleWishlist = async (product) => {
     const exists = wishlist.some(item => item.id === product.id || item.product_id === product.id);
 
-    if (currentUser) {
+    if (currentUser && localStorage.getItem('alphonsa_token')) {
       try {
         if (exists) {
           await api.removeFromWishlist(product.id);

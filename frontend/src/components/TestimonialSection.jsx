@@ -62,7 +62,7 @@ export default function TestimonialSection() {
                     <span>{testimonial.name}</span>
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 fill-emerald-100" />
                   </div>
-                  <div className="text-[11px] text-slate-400 font-semibold">{testimonial.role} • {testimonial.location}</div>
+                  <div className="text-[11px] text-slate-600 font-semibold">{testimonial.role} • {testimonial.location}</div>
                 </div>
               </div>
 

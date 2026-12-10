@@ -68,7 +68,7 @@ async def list_inventory(
         
         # Base query joining products
         query = supabase.table("inventory").select(
-            "*, products!inner(id, name, sku, barcode, category_id, image)", count="exact"
+            "*, products!inner(id, name, sku, barcode, subcategory_id)", count="exact"
         )
         
         if search:
@@ -78,7 +78,7 @@ async def list_inventory(
             query = query.ilike("products.name", f"%{search}%")
 
         if category_id:
-            query = query.eq("products.category_id", category_id)
+            query = query.eq("products.subcategory_id", category_id)
 
         # Execute base query
         # Since we might over-fetch to handle status filtering (which depends on current_stock vs minimum_stock),

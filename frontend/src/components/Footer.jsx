@@ -31,7 +31,7 @@ export default function Footer({ onSelectCategory, onOpenAbout, onOpenContact })
                 <img src={logo} alt="Alphonsa Hypermarket logo" className="w-full h-full object-contain" />
               </div>
               <div className="font-black text-xl text-white font-heading">
-                Alphonsa <span className="text-primary">Hypermarket</span>
+                Alphonsa <span className="text-emerald-200">Hypermarket</span>
               </div>
             </div>
 
@@ -159,7 +159,7 @@ export default function Footer({ onSelectCategory, onOpenAbout, onOpenContact })
 
             <div className="pt-2">
               <div className="p-3 bg-white/10 rounded-xl border border-white/10 text-[11px] text-slate-300">
-                <span className="text-primary font-bold block mb-0.5">Kattathurai Helpline</span>
+                <span className="text-emerald-200 font-bold block mb-0.5">Kattathurai Helpline</span>
                 Call us at <span className="text-white font-mono font-bold">1800-123-4567</span>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function Footer({ onSelectCategory, onOpenAbout, onOpenContact })
         </div>
 
         {/* Copyright Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 font-medium">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-100 font-medium">
           <div>
             © 2026 Alphonsa Hypermarket. All Rights Reserved.
           </div>

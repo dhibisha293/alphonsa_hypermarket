@@ -15,8 +15,8 @@ export default function FreeDeliveryBanner({ onOpenLocation }) {
             
             {/* Truck Icon & Typography */}
             <div className="lg:col-span-8 space-y-3 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/40 text-primary font-extrabold text-xs tracking-wider uppercase">
-                <Truck className="w-4 h-4 text-primary" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white font-extrabold text-xs tracking-wider uppercase">
+                <Truck className="w-4 h-4 text-yellow-200" />
                 <span>EXPRESS LOCAL DELIVERY</span>
               </div>
 
@@ -30,10 +30,10 @@ export default function FreeDeliveryBanner({ onOpenLocation }) {
 
               <div className="flex flex-wrap gap-4 pt-1 justify-center lg:justify-start text-xs font-bold text-slate-200">
                 <span className="flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-primary" /> 📍 Kattathurai & 3 KM Radius
+                  <MapPin className="w-4 h-4 text-emerald-200" /> 📍 Kattathurai & 3 KM Radius
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-primary" /> Express 45 Min Delivery
+                  <Clock className="w-4 h-4 text-emerald-200" /> Express 45 Min Delivery
                 </span>
               </div>
             </div>

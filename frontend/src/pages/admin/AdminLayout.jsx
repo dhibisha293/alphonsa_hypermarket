@@ -5,8 +5,9 @@ import { toast, Toaster } from 'sonner';
 
 export default function AdminLayout() {
   const [isAdmin] = useState(() => {
+    const token = localStorage.getItem('alphonsa_token');
     const userStr = localStorage.getItem('alphonsa_user');
-    if (!userStr) return false;
+    if (!token || !userStr) return false;
     try {
       const user = JSON.parse(userStr);
       return user.role === 'admin';
@@ -36,7 +37,9 @@ export default function AdminLayout() {
     { name: 'Refunds', path: '/admin/refunds', icon: Package },
     { name: 'Suppliers', path: '/admin/suppliers', icon: Package },
     { name: 'POS Sync', path: '/admin/pos', icon: Package },
+    { name: 'Reviews', path: '/admin/reviews', icon: Package },
     { name: 'Reports', path: '/admin/reports', icon: Package },
+    { name: 'Settings', path: '/admin/settings', icon: Package },
   ];
 
   return (

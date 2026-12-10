@@ -66,13 +66,13 @@ export default function Hero({ onShopNow, onExploreCategories }) {
               {/* Main Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.08] text-white font-heading">
                 Everything Your Family Needs.{' '}
-                <span className="text-amber-400 block sm:inline">
+                <span className="text-yellow-200 block sm:inline">
                   All Under One Roof.
                 </span>
               </h1>
 
               {/* Subheading */}
-              <p className="text-emerald-100/90 text-sm sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+              <p className="text-white/95 text-sm sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
                 From everyday groceries and fresh produce to bakery treats, fashion, beauty, toys and gifts — discover more at Alphonsa Hypermarket, Kattathurai.
               </p>
 
@@ -87,25 +87,25 @@ export default function Hero({ onShopNow, onExploreCategories }) {
 
                 <button 
                   onClick={onExploreCategories}
-                  className="w-full sm:w-auto text-sm py-3.5 px-7 font-bold flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 rounded-full transition-colors cursor-pointer"
+                  className="w-full sm:w-auto text-sm py-3.5 px-7 font-bold flex items-center justify-center gap-2 bg-black/25 hover:bg-black/35 text-white border border-white/40 rounded-full transition-colors cursor-pointer"
                 >
                   <span>Explore Categories</span>
                 </button>
               </div>
 
               {/* Bullet Features */}
-              <div className="pt-6 border-t border-slate-200 grid grid-cols-3 gap-3 text-left max-w-lg mx-auto lg:mx-0">
+              <div className="pt-6 border-t border-white/25 grid grid-cols-3 gap-3 text-left max-w-lg mx-auto lg:mx-0">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                  <span className="text-xs font-bold text-slate-800">100% Organic Fresh</span>
+                  <CheckCircle2 className="w-4 h-4 text-yellow-200 shrink-0" />
+                  <span className="text-xs font-bold text-white">100% Organic Fresh</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                  <span className="text-xs font-bold text-slate-800">Daily Low Prices</span>
+                  <CheckCircle2 className="w-4 h-4 text-yellow-200 shrink-0" />
+                  <span className="text-xs font-bold text-white">Daily Low Prices</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                  <span className="text-xs font-bold text-slate-800">Express 3KM Delivery</span>
+                  <CheckCircle2 className="w-4 h-4 text-yellow-200 shrink-0" />
+                  <span className="text-xs font-bold text-white">Express 3KM Delivery</span>
                 </div>
               </div>
 

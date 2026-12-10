@@ -31,7 +31,7 @@ export default function LocationModal({ isOpen, onClose, onSelectLocation, selec
               <p className="text-xs text-slate-400">Select your nearest Alphonsa Hypermarket branch</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1 text-slate-400 hover:text-slate-800">
+          <button onClick={onClose} aria-label="Close location modal" className="p-1 text-slate-400 hover:text-slate-800">
             <X className="w-5 h-5" />
           </button>
         </div>

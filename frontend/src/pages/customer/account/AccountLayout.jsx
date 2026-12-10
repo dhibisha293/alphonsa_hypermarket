@@ -13,10 +13,12 @@ export default function AccountLayout() {
     if (currentUser === null) {
       navigate('/');
       if (setIsAuthOpen) setIsAuthOpen(true);
+    } else if (currentUser?.role === 'admin') {
+      navigate('/admin', { replace: true });
     }
   }, [currentUser, navigate, setIsAuthOpen]);
 
-  if (!currentUser) return null;
+  if (!currentUser || currentUser.role === 'admin') return null;
 
   const navItems = [
     { name: 'Dashboard', path: '/account', icon: LayoutDashboard, exact: true },
