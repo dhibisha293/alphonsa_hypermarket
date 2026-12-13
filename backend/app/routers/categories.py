@@ -3,13 +3,12 @@ from typing import Optional
 from app.database import supabase
 from app.schemas.products import CategoryOut, BrandOut, SubcategoryOut
 from app.utils.responses import ok, fail
-from app.utils.cache import simple_ttl_cache
+from app.utils.cache import cached
 
 router = APIRouter(prefix="/categories", tags=["Categories"])
 
 
 @router.get("", summary="Get all active categories")
-@simple_ttl_cache(ttl_seconds=300)
 async def list_categories():
     result = (
         supabase.table("categories")
@@ -23,7 +22,6 @@ async def list_categories():
 
 
 @router.get("/brands", summary="Get all active brands")
-@simple_ttl_cache(ttl_seconds=300)
 async def list_brands():
     result = (
         supabase.table("brands")
@@ -37,7 +35,6 @@ async def list_brands():
 
 
 @router.get("/subcategories", summary="Get subcategories, optionally filtered by category_id")
-@simple_ttl_cache(ttl_seconds=300)
 async def list_subcategories(category_id: Optional[str] = Query(None)):
     query = supabase.table("subcategories").select("*").eq("is_active", True)
     if category_id:
