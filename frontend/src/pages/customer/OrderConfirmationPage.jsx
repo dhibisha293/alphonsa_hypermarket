@@ -84,6 +84,14 @@ const OrderConfirmationPage = () => {
           <Link to="/" className="px-6 py-3 bg-gray-100 text-gray-800 font-medium rounded-lg hover:bg-gray-200">
             Continue Shopping
           </Link>
+          <a
+            href={`https://wa.me/918001234567?text=${encodeURIComponent(`Hi Alphonsa Hypermarket! I just placed order ${order?.order_number || id} (Total: ₹${Number(order?.total_amount ?? order?.total ?? 0).toFixed(2)}).`)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="px-6 py-3 bg-[#25D366] text-white font-medium rounded-lg hover:bg-[#1ebe5d]"
+          >
+            Send Order on WhatsApp
+          </a>
           <Link
             to={`/account/orders/${id}`}
             className="inline-block bg-primary text-primary-foreground font-semibold px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors"

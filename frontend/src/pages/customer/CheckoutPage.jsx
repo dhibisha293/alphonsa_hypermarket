@@ -196,6 +196,18 @@ const CheckoutPage = () => {
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
+          {(() => {
+            const selectedAddr = addresses.find(a => a.id === selectedAddressId);
+            const allowedPins = ['629158', '629157', '629159', '629161', '629175'];
+            if (deliveryMethod === 'DELIVERY' && selectedAddr?.pincode && !allowedPins.includes(String(selectedAddr.pincode).trim())) {
+              return (
+                <div className="bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-xl text-xs font-semibold">
+                  Note: PIN code {selectedAddr.pincode} may be outside our 3 KM Kattathurai express delivery zone. Store Pickup is available anytime!
+                </div>
+              );
+            }
+            return null;
+          })()}
           
           {/* Delivery Method */}
           <section className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">

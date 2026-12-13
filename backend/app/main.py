@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -21,6 +22,8 @@ from app.routers import (
     admin_reports,
     admin_promotions,
     admin_delivery,
+    delivery_portal,
+    settings as settings_router,
     admin_suppliers,
     notifications,
     reviews,
@@ -50,7 +53,7 @@ async def add_security_headers(request, call_next):
 # ─── CORS ────────────────────────────────────────────────────────────────────# Setup CORS for local network usage
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Allow all for intranet usage
+    allow_origins=[o.strip() for o in os.getenv("CORS_ORIGINS", "http://127.0.0.1:4173,http://localhost:4173,http://127.0.0.1:5173,http://localhost:5173").split(",") if o.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -78,4 +81,6 @@ app.include_router(notifications.router,   prefix="/api")
 app.include_router(admin_reports.router,   prefix="/api")
 app.include_router(admin_promotions.router, prefix="/api")
 app.include_router(admin_delivery.router,  prefix="/api")
+app.include_router(delivery_portal.router, prefix="/api")
+app.include_router(settings_router.router, prefix="/api")
 app.include_router(admin_suppliers.router, prefix="/api")

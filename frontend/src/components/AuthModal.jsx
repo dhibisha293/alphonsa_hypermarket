@@ -102,6 +102,8 @@ export default function AuthModal({ isOpen, onClose, onTriggerToast, onLoginSucc
           resetForm();
           if (res.data.role === 'admin') {
             window.location.href = '/admin';
+          } else if ((res.data.role || '').toUpperCase() === 'DELIVERY_STAFF') {
+            window.location.href = '/delivery';
           }
         }
       }

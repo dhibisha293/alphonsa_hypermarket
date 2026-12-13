@@ -103,7 +103,7 @@ async def login(body: LoginRequest, _: None = Depends(check_rate_limit)):
             "user_id": str(user.id),
             "email": user.email,
             "full_name": full_name,
-            "role": role,
+            "role": (supabase.table("staff_roles").select("role").eq("user_id", str(user.id)).execute().data or [{}])[0].get("role", role) if role != "admin" else role,
             "loyalty_points": loyalty_points,
         },
         message="Welcome back to Alphonsa Hypermarket!"

@@ -1,0 +1,9 @@
+{
+  "storeName": "Alphonsa Hypermarket",
+  "location": "Kattathurai, Kanyakumari",
+  "helpline": "1800-123-4567",
+  "deliveryRadiusKm": 3,
+  "deliveryFee": 40.0,
+  "freeDeliveryAbove": 499.0,
+  "codEnabled": true
+}

@@ -63,6 +63,10 @@ async function request(path, options = {}) {
     const json = await res.json();
 
     if (!res.ok) {
+      if (res.status === 401) {
+        localStorage.removeItem('alphonsa_token');
+        localStorage.removeItem('alphonsa_user');
+      }
       let message = "Something went wrong";
       if (Array.isArray(json?.detail)) {
         message = json.detail[0]?.msg || message;

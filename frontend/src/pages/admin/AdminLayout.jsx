@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Outlet, Navigate, Link, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, ShoppingBag, Package, ArrowLeft } from 'lucide-react';
 import { toast, Toaster } from 'sonner';
+
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 export default function AdminLayout() {
   const [isAdmin] = useState(() => {
@@ -17,6 +19,39 @@ export default function AdminLayout() {
   });
   const location = useLocation();
   const navigate = useNavigate();
+  const [pendingOrders, setPendingOrders] = useState(0);
+  const prevPendingRef = useRef(null);
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    const checkOrders = async () => {
+      try {
+        const token = localStorage.getItem('alphonsa_token');
+        const res = await fetch(`${API_BASE}/api/admin/stats`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const json = await res.json();
+        const count = json?.data?.pending_orders ?? 0;
+        if (prevPendingRef.current !== null && count > prevPendingRef.current) {
+          toast.info(`New customer order received! (${count} pending)`);
+          try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, ctx.currentTime);
+            osc.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.15);
+          } catch {}
+        }
+        prevPendingRef.current = count;
+        setPendingOrders(count);
+      } catch {}
+    };
+    checkOrders();
+    const timer = setInterval(checkOrders, 20000);
+    return () => clearInterval(timer);
+  }, [isAdmin]);
 
   if (isAdmin === null) return <div className="p-8">Loading Admin...</div>;
   if (isAdmin === false) {
@@ -68,7 +103,12 @@ export default function AdminLayout() {
                 }`}
               >
                 <Icon className={`w-5 h-5 ${isActive ? 'text-emerald-400' : 'text-slate-400'}`} />
-                {item.name}
+                <span className="flex-1">{item.name}</span>
+                {item.path === '/admin/orders' && pendingOrders > 0 && (
+                  <span className="px-2 py-0.5 text-[10px] font-black rounded-full bg-amber-400 text-slate-900">
+                    {pendingOrders}
+                  </span>
+                )}
               </Link>
             );
           })}

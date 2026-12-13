@@ -119,6 +119,28 @@ export default function AccountOrders() {
                     <p className="text-sm text-slate-500 font-medium">Total Amount</p>
                     <p className="text-xl font-bold text-slate-900">₹{Number(order.total_amount ?? order.total ?? 0).toFixed(2)}</p>
                   </div>
+                  <button
+                    type="button"
+                    onClick={async (e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      try {
+                        const res = await api.getOrder(order.id);
+                        const items = res?.data?.items || [];
+                        for (const item of items) {
+                          if (item.product_id) {
+                            await api.addToCart(item.product_id, item.quantity || 1);
+                          }
+                        }
+                        window.location.href = '/checkout';
+                      } catch {
+                        // ignore
+                      }
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold border border-emerald-200 transition-colors shrink-0"
+                  >
+                    Reorder
+                  </button>
                   <div className="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary/10 group-hover:text-primary group-hover:border-primary/20 transition-colors shrink-0">
                     <ChevronRight className="w-5 h-5" />
                   </div>

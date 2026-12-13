@@ -106,10 +106,10 @@ export default function ProductDetailPage() {
     setTimeout(() => setAdded(false), 2000);
   };
 
-  const handleBuyNow = () => {
+  const handleBuyNow = async () => {
     if (!inStock) return;
-    handleAddToCart({ ...product, quantity });
-    setIsCartOpen(true);
+    await handleAddToCart({ ...product, quantity });
+    navigate('/checkout');
   };
 
   // Convert product name to a slug string for breadcrumbs fallback

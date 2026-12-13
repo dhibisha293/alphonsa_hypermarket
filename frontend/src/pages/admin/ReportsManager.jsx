@@ -67,7 +67,7 @@ export default function ReportsManager() {
             <TrendingUp className="w-5 h-5 text-emerald-500" />
             <h3 className="font-semibold text-sm uppercase tracking-wider">30d Revenue</h3>
           </div>
-          <p className="text-3xl font-black text-slate-800">${totalSales30d.toFixed(2)}</p>
+          <p className="text-3xl font-black text-slate-800">₹{totalSales30d.toFixed(2)}</p>
         </div>
         
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
@@ -75,7 +75,7 @@ export default function ReportsManager() {
             <DollarSign className="w-5 h-5 text-blue-500" />
             <h3 className="font-semibold text-sm uppercase tracking-wider">Inventory Value</h3>
           </div>
-          <p className="text-3xl font-black text-slate-800">${inventoryData.total_value.toFixed(2)}</p>
+          <p className="text-3xl font-black text-slate-800">₹{inventoryData.total_value.toFixed(2)}</p>
         </div>
         
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
@@ -113,10 +113,10 @@ export default function ReportsManager() {
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                   <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} dy={10} />
-                  <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} tickFormatter={(val) => `$${val}`} />
+                  <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} tickFormatter={(val) => `₹${val}`} />
                   <RechartsTooltip 
                     contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                    formatter={(value) => [`$${value.toFixed(2)}`, 'Revenue']}
+                    formatter={(value) => [`₹${value.toFixed(2)}`, 'Revenue']}
                   />
                   <Area type="monotone" dataKey="revenue" stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#colorRevenue)" />
                 </AreaChart>
@@ -201,7 +201,7 @@ export default function ReportsManager() {
                      ))}
                    </Pie>
                    <RechartsTooltip 
-                      formatter={(value) => [`$${value.toFixed(2)}`, 'Inventory Value']}
+                      formatter={(value) => [`₹${value.toFixed(2)}`, 'Inventory Value']}
                       contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                    />
                    <Legend verticalAlign="bottom" height={36} iconType="circle" />

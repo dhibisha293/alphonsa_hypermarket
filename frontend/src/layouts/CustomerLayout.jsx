@@ -40,6 +40,12 @@ export default function CustomerLayout() {
   const [isWishlistOpen,      setIsWishlistOpen]      = useState(false);
   const [isLocationOpen,      setIsLocationOpen]      = useState(false);
   const [isAuthOpen,          setIsAuthOpen]          = useState(false);
+
+  useEffect(() => {
+    if (window.location.pathname === '/login' && !currentUser) {
+      setIsAuthOpen(true);
+    }
+  }, [currentUser]);
   const [isAboutContactOpen,  setIsAboutContactOpen]  = useState(false);
   const [aboutContactMode,    setAboutContactMode]    = useState('about');
   const [quickViewProduct,    setQuickViewProduct]    = useState(null);
@@ -361,7 +367,16 @@ export default function CustomerLayout() {
         )}
       </Suspense>
 
-      <Toaster position="bottom-right" richColors />
+      <Toaster position="top-center" richColors />
+      <a
+        href="https://wa.me/918001234567?text=Hi%20Alphonsa%20Hypermarket%2C%20I%20need%20help%20with%20an%20order."
+        target="_blank"
+        rel="noreferrer"
+        aria-label="WhatsApp Support"
+        className="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs shadow-lg flex items-center gap-2 transition-transform hover:scale-105"
+      >
+        <span>WhatsApp Support</span>
+      </a>
     </div>
   );
 }

@@ -51,6 +51,8 @@ const DeliveryManager = React.lazy(() => import('./pages/admin/DeliveryManager')
 const SuppliersManager = React.lazy(() => import('./pages/admin/SuppliersManager'));
 const PosSyncManager = React.lazy(() => import('./pages/admin/PosSyncManager'));
 const ReportsManager = React.lazy(() => import('./pages/admin/ReportsManager'));
+const SettingsManager = React.lazy(() => import('./pages/admin/SettingsManager'));
+const DeliveryPortal = React.lazy(() => import('./pages/delivery/DeliveryPortal'));
 const AdminPlaceholderPage = React.lazy(() => import('./pages/admin/PlaceholderPage'));
 const InventoryManager = React.lazy(() => import('./pages/admin/InventoryManager'));
 const InventoryMovements = React.lazy(() => import('./pages/admin/InventoryMovements'));
@@ -102,9 +104,12 @@ export default function App() {
           <Route path="reviews" element={<ReviewsManager />} />
           <Route path="pos" element={<PosSyncManager />} />
           <Route path="reports" element={<ReportsManager />} />
-          <Route path="settings" element={<AdminPlaceholderPage title="Settings" />} />
+          <Route path="settings" element={<SettingsManager />} />
           <Route path="refunds" element={<RefundsManager />} />
         </Route>
+
+        {/* Delivery Boy Portal */}
+        <Route path="/delivery" element={<DeliveryPortal />} />
         
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />

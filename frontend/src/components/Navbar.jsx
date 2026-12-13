@@ -163,7 +163,7 @@ export default function Navbar({
             <button 
               onClick={onOpenCart}
               className="flex items-center gap-2 py-1.5 px-4 rounded-full bg-slate-900 text-white hover:bg-slate-800 transition shadow-md group"
-              aria-label="Open cart"
+              aria-label={`Open cart (${totalCartCount} items)`}
             >
               <div className="relative">
                 <ShoppingCart className="w-5 h-5 group-hover:scale-110 transition text-white" />
