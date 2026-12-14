@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { MapPin, Truck, Gift, CheckCircle2, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const heroSlides = [
@@ -28,6 +29,9 @@ const heroSlides = [
 export default function Hero({ onShopNow, onExploreCategories }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const slide = heroSlides[activeSlide];
+
+  const { scrollY } = useScroll();
+  const collageY = useTransform(scrollY, [0, 400], [0, -24]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setActiveSlide(current => (current + 1) % heroSlides.length), 5000);
@@ -112,7 +116,7 @@ export default function Hero({ onShopNow, onExploreCategories }) {
             </div>
 
             {/* Right Column: Fresh-market collage */}
-            <div className="lg:col-span-5 relative flex justify-center hero-collage-wrap">
+            <motion.div style={{ y: collageY }} className="lg:col-span-5 relative flex justify-center hero-collage-wrap">
               <div className="hero-collage w-full max-w-md">
                 <div className="hero-collage-main group">
                   <img
@@ -144,7 +148,7 @@ export default function Hero({ onShopNow, onExploreCategories }) {
                   <div><strong>22 departments</strong><small>one happy stop</small></div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
           </div>
         </div>

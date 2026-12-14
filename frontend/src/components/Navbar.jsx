@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ShoppingCart, Heart, Search, MapPin, User, Menu, X, ChevronDown, Gift } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.webp';
@@ -168,9 +169,15 @@ export default function Navbar({
               <div className="relative">
                 <ShoppingCart className="w-5 h-5 group-hover:scale-110 transition text-white" />
                 {totalCartCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-primary text-white font-extrabold text-[10px] w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-slate-900">
+                  <motion.span
+                    key={totalCartCount}
+                    initial={{ scale: 0.7 }}
+                    animate={{ scale: [1.35, 1] }}
+                    transition={{ type: 'spring', stiffness: 450, damping: 18 }}
+                    className="absolute -top-2 -right-2 bg-primary text-white font-extrabold text-[10px] w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-slate-900"
+                  >
                     {totalCartCount}
-                  </span>
+                  </motion.span>
                 )}
               </div>
               <span className="hidden md:inline font-bold text-xs">
