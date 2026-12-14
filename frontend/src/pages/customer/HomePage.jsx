@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import Hero from '../../components/Hero';
+
+const ThreeDScrollScene = lazy(() => import('../../components/ThreeDScrollScene'));
 import CategorySection from '../../components/CategorySection';
 import PromoBanner from '../../components/PromoBanner';
 import FeaturedCategories from '../../components/FeaturedCategories';
 import BakerySection from '../../components/BakerySection';
 import CustomizedGiftsSection from '../../components/CustomizedGiftsSection';
 import FreeDeliveryBanner from '../../components/FreeDeliveryBanner';
+import Scroll3DCard from '../../components/Scroll3DCard';
 import SpecialOffers from '../../components/SpecialOffers';
 import NewArrivals from '../../components/NewArrivals';
 import BestSellers from '../../components/BestSellers';
@@ -43,43 +46,56 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CategorySection />
-      <PromoBanner />
-      <FeaturedCategories />
+      <Scroll3DCard><CategorySection /></Scroll3DCard>
+      <Scroll3DCard><PromoBanner /></Scroll3DCard>
+      <Scroll3DCard><FeaturedCategories /></Scroll3DCard>
 
-      <BakerySection
-        onAddToCart={handleAddToCart}
-        onToggleWishlist={handleToggleWishlist}
-        wishlist={wishlist}
-        onQuickView={setQuickViewProduct}
-      />
+      <Scroll3DCard>
+        <BakerySection
+          onAddToCart={handleAddToCart}
+          onToggleWishlist={handleToggleWishlist}
+          wishlist={wishlist}
+          onQuickView={setQuickViewProduct}
+        />
+      </Scroll3DCard>
 
-      <CustomizedGiftsSection
-        onAddToCart={handleAddToCart}
-        onToggleWishlist={handleToggleWishlist}
-        wishlist={wishlist}
-        onQuickView={setQuickViewProduct}
-      />
+      <Scroll3DCard>
+        <CustomizedGiftsSection
+          onAddToCart={handleAddToCart}
+          onToggleWishlist={handleToggleWishlist}
+          wishlist={wishlist}
+          onQuickView={setQuickViewProduct}
+        />
+      </Scroll3DCard>
 
-      <FreeDeliveryBanner />
+      <Scroll3DCard>
+        <FreeDeliveryBanner />
+      </Scroll3DCard>
+      <Suspense fallback={null}>
+        <ThreeDScrollScene />
+      </Suspense>
 
-      <SpecialOffers onTriggerToast={triggerToast} />
+      <Scroll3DCard><SpecialOffers onTriggerToast={triggerToast} /></Scroll3DCard>
 
-      <NewArrivals
-        onAddToCart={handleAddToCart}
-        onToggleWishlist={handleToggleWishlist}
-        wishlist={wishlist}
-        onQuickView={setQuickViewProduct}
-      />
+      <Scroll3DCard>
+        <NewArrivals
+          onAddToCart={handleAddToCart}
+          onToggleWishlist={handleToggleWishlist}
+          wishlist={wishlist}
+          onQuickView={setQuickViewProduct}
+        />
+      </Scroll3DCard>
 
-      <BestSellers
-        onAddToCart={handleAddToCart}
-        onToggleWishlist={handleToggleWishlist}
-        wishlist={wishlist}
-        onQuickView={setQuickViewProduct}
-      />
+      <Scroll3DCard>
+        <BestSellers
+          onAddToCart={handleAddToCart}
+          onToggleWishlist={handleToggleWishlist}
+          wishlist={wishlist}
+          onQuickView={setQuickViewProduct}
+        />
+      </Scroll3DCard>
 
-      <WhyChooseAlphonsa />
+      <Scroll3DCard><WhyChooseAlphonsa /></Scroll3DCard>
       <StoreExperience />
       <TestimonialSection />
     </>
